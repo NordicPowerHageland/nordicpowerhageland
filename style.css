@@ -1,7 +1,7 @@
 /* Nordic Power Hageland — stijl */
 :root{
   --bg:#FAFAF2; --bg2:#F1EFE6; --ink:#1B2A22; --green:#1E3A2B; --muted:#5B6660;
-  --rust:#A65A36; --rust-d:#8C4A2B; --line:#DCD8CB;
+  --rust:#9C4F2D; --rust-d:#7F3F23; --line:#DCD8CB;
   --serif:"Newsreader",Georgia,"Times New Roman",serif;
   --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
@@ -31,6 +31,10 @@ a{color:var(--green)}
 /* buttons */
 .btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:1px solid var(--rust);background:var(--rust);color:#fff;transition:background .15s}
 .btn:hover{background:var(--rust-d)}
+/* knoptekst altijd goed leesbaar, ook in menu en footer */
+a.btn,.nav a.btn,.site-footer a.btn{color:#fff;text-decoration:none}
+.nav a.btn:hover{color:#fff}
+a.btn.ghost,.nav a.btn.ghost{color:var(--ink)}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 .btn.ghost:hover{border-color:var(--ink)}
 .btn.small{padding:11px 18px;font-size:12px}
