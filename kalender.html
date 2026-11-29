@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalender — Nordic Power Hageland</title>
+<meta name="description" content="Alle zondagstappen en open activiteiten van Nordic Power Hageland.">
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#inhoud">Naar de inhoud</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="index.html" aria-label="Nordic Power Hageland — home"><img src="logo.jpg" alt="Nordic Power Hageland"></a>
+  <nav class="nav" id="nav"><a href="index.html">Home</a><a href="nordic-walking.html">Nordic walking</a><a href="kalender.html" aria-current=page>Kalender</a><a href="blog.html">Blog</a><a href="info.html">Info</a><a href="leden.html">Leden</a><a class="btn small" href="info.html#lid-worden">Word lid →</a></nav>
+  <button class="menu-btn" aria-label="Menu" aria-controls="nav" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+</div></header>
+<main id="inhoud">
+
+<section class="hero"><div class="wrap">
+  <p class="eyebrow">Kalender</p><h1>Elke zondag, stipt om <em>10.00 u</em>.</h1>
+  <p class="lead">Hieronder staan alle geplande stappen, voorbehouden voor leden. De open activiteiten onderaan zijn voor iedereen.</p>
+  <div class="callout"><b>Waar stappen we?</b> Telkens op een andere plek in Zuid-Hageland en Waals Haspengouw. De gemeente staat bij elke stap; leden krijgen de exacte startplaats per mail. Soms is die pas in de week zelf bekend.</div>
+  <div id="kal-zondag"></div>
+</div></section>
+<section class="alt"><div class="wrap">
+  <p class="eyebrow">Open activiteiten</p><h2>Voor <em>iedereen</em></h2>
+  <p>Voor de open activiteiten heb je best wat basistechniek, of je volgt eerst een les. Leki-stokken krijg je gratis te leen via Hero Outdoor. Groepen van maximaal 6, start vanaf 4.</p>
+  <p><b>Locatie lessen:</b> Parking De Torenvalk, Naamsesteenweg 72, 3052 Oud-Heverlee.</p>
+  <div id="kal-open"></div>
+  <div class="card" style="margin-top:40px"><h3>Opfrisles nordic walking</h3>
+    <p class="muted">In Oud-Heverlee, op 21 maart of 25 april 2027 (één datum wordt gekozen). Opfrisles van 30 minuten: €5 (leden). Opfrisles van 1u30: €15 (open voor iedereen).</p>
+    <a class="btn ghost small" href="mailto:info@nordicpowerhageland.be?subject=Opfrisles">Interesse? Mail ons</a></div>
+</div></section>
+<section><div class="wrap">
+  <h2>Goed om te <em>weten</em></h2>
+  <p>Kom vijf minuten vroeger om je stokken af te stellen. Het vertrek is altijd stipt om 10.00 u.</p>
+</div></section>
+
+</main>
+<footer class="site-footer"><div class="wrap">
+  <div class="cols">
+    <div><a class="foot-logo" href="index.html"><img src="logo.jpg" alt="Nordic Power Hageland"></a>
+      <p>Een club van stappers uit groot Tienen, Zuid-Hageland en Waals Haspengouw. Elke zondag buiten, met twee stokken en een vast ritme.</p></div>
+    <div><h4>Navigatie</h4><ul><li><a href="index.html">Home</a></li><li><a href="nordic-walking.html">Nordic walking</a></li><li><a href="kalender.html">Kalender</a></li><li><a href="blog.html">Blog</a></li><li><a href="info.html">Info</a></li><li><a href="leden.html">Leden</a></li></ul></div>
+    <div><h4>Praktisch</h4><ul><li>Zondag 10.00–11.30 u</li><li>Wisselende startplaatsen</li><li>Zondagstappen voor leden</li><li>Aangesloten bij <a href="https://www.ynwa.be" target="_blank" rel="noopener">YNWA vzw</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li><a href="mailto:info@nordicpowerhageland.be">info@nordicpowerhageland.be</a></li></ul><p><a class="btn small" href="info.html#lid-worden">Word lid →</a></p></div>
+  </div>
+  <div class="bottom"><span>© 2026 Nordic Power Hageland</span><span>Met steun van <a href="https://www.hero.be" target="_blank" rel="noopener">Hero</a></span></div>
+</div></footer>
+<script src="kalender.js"></script>
+</body>
+</html>

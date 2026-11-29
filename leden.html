@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leden — Nordic Power Hageland</title>
+<meta name="description" content="Afgeschermde pagina voor leden van Nordic Power Hageland.">
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#inhoud">Naar de inhoud</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="index.html" aria-label="Nordic Power Hageland — home"><img src="logo.jpg" alt="Nordic Power Hageland"></a>
+  <nav class="nav" id="nav"><a href="index.html">Home</a><a href="nordic-walking.html">Nordic walking</a><a href="kalender.html">Kalender</a><a href="blog.html">Blog</a><a href="info.html">Info</a><a href="leden.html" aria-current=page>Leden</a><a class="btn small" href="info.html#lid-worden">Word lid →</a></nav>
+  <button class="menu-btn" aria-label="Menu" aria-controls="nav" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+</div></header>
+<main id="inhoud">
+
+<section class="hero"><div class="wrap">
+  <p class="eyebrow">Leden</p><h1>Alleen voor <em>leden</em>.</h1>
+  <div id="slot"><p class="lead">Startplaatsen, afspraken en nieuws van de club. Vul het clubwachtwoord in.</p>
+  <form class="lock" id="lock" autocomplete="off"><label for="ww"><b>Clubwachtwoord</b></label>
+    <input id="ww" type="password" placeholder="Wachtwoord" required>
+    <div class="err" id="err"></div><button class="btn" type="submit">Ontgrendel →</button>
+    <p class="muted" style="font-size:14px;margin-bottom:0">Na het invullen blijft de pagina 12 uur open op dit toestel. Geen wachtwoord? Mail naar <a href="mailto:info@nordicpowerhageland.be">info@nordicpowerhageland.be</a>.</p></form></div>
+  <div id="ledeninhoud" hidden></div>
+</div></section>
+<script>
+const DATA={"s": "/n7yMNc5bBdGGHUXzEfrKg==", "i": "kiFvOfDPDT1Ulhd3", "c": "hd+h+k/OXMG+dfxzAJxrHJM4fNKjM4fhasJsH+HK79XzDu2ld1JGpolqKGCaLcQn+4UTA5MKYPhp4Cq4iQAG4xGVaMF3uXZKpnd4po9oz0V+h1EtzvDj1JYw8Cb2tyhaJscLNawdb6dvc2M7ekrZDGA7LHmyX4uf853shyJaPYZswvx/3n1obwezBNoFIrDjAAUYcMMmXcDRlqVLNy9oyzsCd/NqKXOKBIkdGAJiAjujgMbyfoDaV8vp5jZWOzAPKibJMyLW1lNASgCnEUhnPwFpfIdo7QwI4FDdzwx1mldu2U+q0yavPgeRQ2Z2h7zveFeZ43ywn47Yi8jbTAzwT8SfnLQlu10CTDvPaMwH+F1pH6GrWB4FebYTyB7H+vjPdqSoyDsep8ZsK/SxiPWcN0XlkP+9cXyS6xkKk6LxnK/5xrJra3asMFuPpnEbMRGXg4NboEGwQUvOqEiQ7wR98kbzDbqDeHLtF+8KBwRC5MIhVezfjIKM0kiO/44wBDMtFiA+GWq+vbFD6VEnR5ryJ/aYEzZDP8Gqwh4XOgGqDRxC2hqbBmzeoY6Bg35z1iyiw/7Lda6gMnHqqQZJKzvmR/hz0SH5RHdBioD7C0pZA2HSuyLTswKlkS7fLp7p+T8Kb8ZIPqvtaMDLygxyUzjj0aFIj2Bz/uj6sVAFlRlKIPmhZC1Hlx6Vp9MguJ0Vav74n94XAdIeIEAGrS0A0ExltDJgysFpW+8O5FRWwBP4GSM5JmnFZUO66yt9V4eJCN/lv1KGDY4lZbq07mBb/aBvhMHccZBOwjOcTCCskiWaVx4l1esKwKp2BZXCJzFT2X+hKCuSMulTivaob8fwlIVrkm69N7YHMK/8nyU4LeuEs8yrH+ATSbBWy8K6hWiOVDm8R+pXBTrYHnLvg3Y6B80E7mcPBCyeZtjcZHh2BJmrPgoHqQUDrBWcP8ob791IvZjJvPjmfdp8/D1FEUB2WxVJVR28D2pjRPdcm91KWJhcYvweKhG2O6Wb3ggZkXXSvrkYyUFTcMJgUfC7PsemcacP0iw/Yu3CtXhK638y7PT+Bud/dhPAF7TezLB2Pb9VFr4/smrPkSVX7nSWlXQxUc2syo9xWQXDr631Lax+0CW3FvouxmRSaDJ8Xb/UpD8ca7O0uzFCafvldv7YuJg6x0kgI7+egkw5qO8YNCz8hTbKnUJiI9AEnlah2vPGsT9oW7gPdwcM3st4MWjRPod0dKQ4BoUT9l25AXCrU4fNbBEeNGnGC8gmbq1ZgqjWMMl2heEk59Ul9fgmq0XtCisZciXtc0zFWIfTKx9PUmSMV4on4OvNQ3ZWDe6XbJ45psxGstudvYofry2zyw5ZwCAQPFNrNtd9Xl3b25VZ04OXpVtIh+fIWVTEbbfxyf29a1qnQbv9m3iOnPFxqrSTCKVu/xYRZuzVtACFmHdhxUqKxsU2IzfMwuhWx5l9pqP1i453hMDzELAXFqN+6qBQSSAmlMvpomW/Cz3Hya09gnLM4xmOQ4ITGFA0hPp6bOJl0BHZLs1PT27j9/q8llMxE7Hu8eay"};
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function ontsleutel(ww){
+  const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(ww),"PBKDF2",false,["deriveKey"]);
+  const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(DATA.s),iterations:200000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+  const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(DATA.i)},key,b64(DATA.c));
+  return new TextDecoder().decode(pt);
+}
+function toon(html){document.getElementById("slot").hidden=true;const el=document.getElementById("ledeninhoud");el.innerHTML=html;el.hidden=false;}
+async function probeer(ww,bewaar){
+  try{const h=await ontsleutel(ww);toon(h);if(bewaar){try{localStorage.setItem("np_ww",JSON.stringify({w:ww,t:Date.now()}));}catch(e){}}return true;}
+  catch(e){return false;}
+}
+document.getElementById("lock").addEventListener("submit",async e=>{e.preventDefault();
+  const ok=await probeer(document.getElementById("ww").value,true);
+  if(!ok)document.getElementById("err").textContent="Dat wachtwoord klopt niet.";});
+try{const s=JSON.parse(localStorage.getItem("np_ww")||"null");
+  if(s&&Date.now()-s.t<12*3600*1000)probeer(s.w,false);else localStorage.removeItem("np_ww");}catch(e){}
+</script>
+
+</main>
+<footer class="site-footer"><div class="wrap">
+  <div class="cols">
+    <div><a class="foot-logo" href="index.html"><img src="logo.jpg" alt="Nordic Power Hageland"></a>
+      <p>Een club van stappers uit groot Tienen, Zuid-Hageland en Waals Haspengouw. Elke zondag buiten, met twee stokken en een vast ritme.</p></div>
+    <div><h4>Navigatie</h4><ul><li><a href="index.html">Home</a></li><li><a href="nordic-walking.html">Nordic walking</a></li><li><a href="kalender.html">Kalender</a></li><li><a href="blog.html">Blog</a></li><li><a href="info.html">Info</a></li><li><a href="leden.html">Leden</a></li></ul></div>
+    <div><h4>Praktisch</h4><ul><li>Zondag 10.00–11.30 u</li><li>Wisselende startplaatsen</li><li>Zondagstappen voor leden</li><li>Aangesloten bij <a href="https://www.ynwa.be" target="_blank" rel="noopener">YNWA vzw</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li><a href="mailto:info@nordicpowerhageland.be">info@nordicpowerhageland.be</a></li></ul><p><a class="btn small" href="info.html#lid-worden">Word lid →</a></p></div>
+  </div>
+  <div class="bottom"><span>© 2026 Nordic Power Hageland</span><span>Met steun van <a href="https://www.hero.be" target="_blank" rel="noopener">Hero</a></span></div>
+</div></footer>
+
+</body>
+</html>
