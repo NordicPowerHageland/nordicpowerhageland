@@ -26,6 +26,27 @@
 <span class="muted" style="font-size:14px">9 november 2026 · Tips</span><h3>Vijf tips voor je eerste winterstap</h3><p class="muted">Koude handen, gladde paden en een late zonsopgang: een winterochtend vraagt wat extra voorbereiding. Met deze vijf tips stap je warm en veilig.</p></div></a><a class="post-card" href="blog-beginnerscursus.html"><img src="herfstpad.jpg" alt="Groep stappers met stokken op een herfstig pad"><div>
 <span class="muted" style="font-size:14px">26 oktober 2026 · Lessen</span><h3>Van stokken tot techniek: onze beginnerscursus in beeld</h3><p class="muted">In vier lessen leer je de basis van nordic walking: houding, afzet en ritme. Wat gebeurt er in zo'n cursus, en waarom is de laatste les de leukste?</p></div></a></div></div></section>
 
+<section class="alt" id="schrijf"><div class="wrap split">
+  <div><p class="eyebrow">Voor leden</p><h2>Schrijf zelf een <em>verhaal</em></h2>
+  <p>Een mooie tocht, een grappig moment of een tip voor de anderen? Schrijf het hier. Na het versturen opent je mailprogramma met je verhaal erin: voeg daar je foto's toe als bijlage en klik op verzenden.</p>
+  <p class="muted">We lezen elk verhaal na voor het op de website komt.</p></div>
+  <form class="lock" id="blogform" style="max-width:none">
+    <label for="bf-naam"><b>Je naam</b></label><input id="bf-naam" required>
+    <label for="bf-titel"><b>Titel</b></label><input id="bf-titel" required>
+    <label for="bf-tekst"><b>Je verhaal</b></label>
+    <textarea id="bf-tekst" required rows="9" style="width:100%;font:inherit;padding:14px;border:1px solid var(--line);margin:8px 0 16px;background:var(--bg)"></textarea>
+    <button class="btn" type="submit">Verstuur via e-mail →</button>
+    <p class="muted" style="font-size:14px;margin:14px 0 0">Opent er niets? Mail je verhaal en foto's dan naar <b>info@nordicpowerhageland.be</b>, of stuur ze via WhatsApp.</p>
+  </form>
+</div></section>
+<script>
+document.getElementById("blogform").addEventListener("submit",e=>{e.preventDefault();
+  const n=document.getElementById("bf-naam").value.trim(),t=document.getElementById("bf-titel").value.trim(),x=document.getElementById("bf-tekst").value.trim();
+  const body="Titel: "+t+"\n\n"+x+"\n\nGeschreven door: "+n+"\n\n(Vergeet je foto's niet als bijlage toe te voegen.)";
+  location.href="mailto:info@nordicpowerhageland.be?subject="+encodeURIComponent("Blogverhaal: "+t)+"&body="+encodeURIComponent(body);
+});
+</script>
+
 </main>
 <footer class="site-footer"><div class="wrap">
   <div class="cols">
