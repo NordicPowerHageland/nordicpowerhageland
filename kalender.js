@@ -1,7 +1,12 @@
 /* ==========================================================
-   KALENDER — pas alleen dit bestand aan om activiteiten
-   toe te voegen of te wijzigen. Datum: "JJJJ-MM-DD".
+   KALENDER
+   De kalender wordt automatisch geladen uit de Google Sheet
+   "Kalender Nordic Power Hageland (website)". Pas daar de data,
+   gemeente of vertrekplaats aan; de website volgt vanzelf.
+   Lukt het laden niet, dan toont de site de lijst hieronder.
    ========================================================== */
+const SHEET_CSV = ""; /* link "Publiceren op internet" (CSV) */
+
 const ZONDAGSTAPPEN = [
   { datum: "2026-11-29", titel: "Stap langs de Gete", plaats: "Zoutleeuw", km: "6,5", tempo: "Rustig tempo" },
   { datum: "2026-12-06", titel: "Heuvels en holle wegen", plaats: "Hoegaarden", km: "7", tempo: "Rustig tempo" },
@@ -42,7 +47,7 @@ function item(a, open){
   return `<li>
     <div class="d"><b>${d.getDate()}</b><span>${KORT[d.getMonth()]}</span></div>
     <div><h3>${esc(a.titel)}</h3>
-      <div class="meta">${esc(a.plaats)} · ${uur}${a.noot ? " · "+esc(a.noot) : ""}</div>
+      <div class="meta">${esc(a.plaats)}${a.adres ? " · <b>Vertrek:</b> "+esc(a.adres) : ""} · ${uur}${a.noot ? " · "+esc(a.noot) : ""}</div>
       <div style="margin-top:8px">${pills}</div></div>
     <div class="r"><a class="btn ghost small" href="${maps}" target="_blank" rel="noopener">Route</a></div>
   </li>`;
@@ -58,10 +63,49 @@ function renderLijst(el, lijst, open, max){
     html+=item(a,open); });
   el.innerHTML = html+"</ul>";
 }
-document.addEventListener("DOMContentLoaded",()=>{
+function parseCSV(t){
+  const rows=[];let r=[],f="",q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){ if(c=='"'){ if(t[i+1]=='"'){f+='"';i++;} else q=false; } else f+=c; }
+    else if(c=='"') q=true; else if(c==','){r.push(f);f="";}
+    else if(c=='\n'||c=='\r'){ if(c=='\r'&&t[i+1]=='\n') i++; r.push(f);rows.push(r);r=[];f=""; }
+    else f+=c; }
+  if(f!==""||r.length){r.push(f);rows.push(r);}
+  return rows;
+}
+function normDatum(s){
+  s=(s||"").trim(); let m;
+  if(m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/)) return `${m[1]}-${m[2].padStart(2,"0")}-${m[3].padStart(2,"0")}`;
+  if(m=s.match(/(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/)) return `${m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`;
+  return null;
+}
+async function laadSheet(){
+  if(!SHEET_CSV) return false;
+  try{
+    const res=await fetch(SHEET_CSV+(SHEET_CSV.includes("?")?"&":"?")+"t="+Date.now());
+    if(!res.ok) return false;
+    const rows=parseCSV(await res.text()).filter(r=>r.some(x=>x.trim()));
+    const kop=rows.shift().map(h=>h.trim().toLowerCase());
+    const col=n=>kop.indexOf(n);
+    const z=[],o=[];
+    rows.forEach(r=>{
+      const g=n=>{const i=col(n);return i<0?"":(r[i]||"").trim();};
+      const datum=normDatum(g("datum")); if(!datum||!g("titel")) return;
+      const a={datum,titel:g("titel"),plaats:g("gemeente"),adres:g("vertrekplaats"),km:g("km"),tempo:g("tempo"),uur:g("uur"),noot:g("opmerking")};
+      (g("soort").toLowerCase().startsWith("open")?o:z).push(a);
+    });
+    const sorteer=l=>l.sort((a,b)=>a.datum.localeCompare(b.datum));
+    if(!z.length&&!o.length) return false;
+    ZONDAGSTAPPEN.length=0; ZONDAGSTAPPEN.push(...sorteer(z));
+    OPEN_ACTIVITEITEN.length=0; OPEN_ACTIVITEITEN.push(...sorteer(o));
+    return true;
+  }catch(e){ return false; }
+}
+function toonAlles(){
   const z=document.getElementById("kal-zondag"); if(z) renderLijst(z, ZONDAGSTAPPEN, false, +z.dataset.max||0);
   const o=document.getElementById("kal-open"); if(o) renderLijst(o, OPEN_ACTIVITEITEN, true, +o.dataset.max||0);
   const v=document.getElementById("volgende");
   if(v){ const n=komend(ZONDAGSTAPPEN)[0];
     v.innerHTML = n ? `<b>${parse(n.datum).getDate()} ${MAANDEN[parse(n.datum).getMonth()]}</b> · ${esc(n.titel)}, ${esc(n.plaats)}` : "Nieuwe data volgen binnenkort."; }
-});
+}
+document.addEventListener("DOMContentLoaded",async()=>{ toonAlles(); if(await laadSheet()) toonAlles(); });
