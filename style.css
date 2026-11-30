@@ -7,7 +7,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:var(--green)}
 .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
@@ -29,7 +29,7 @@ a{color:var(--green)}
 }
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:1px solid var(--rust);background:var(--rust);color:#fff;transition:background .15s}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:1px solid var(--rust);background:var(--rust);color:#fff;transition:background .15s}
 .btn:hover{background:var(--rust-d)}
 /* knoptekst altijd goed leesbaar, ook in menu en footer */
 a.btn,.nav a.btn,.site-footer a.btn{color:#fff;text-decoration:none}
@@ -44,11 +44,11 @@ a.btn.ghost,.nav a.btn.ghost{color:var(--ink)}
 .eyebrow{display:flex;align-items:center;gap:16px;font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--green);margin:0 0 18px}
 .eyebrow::before{content:"";width:48px;height:1px;background:var(--rust)}
 h1,h2,h3{font-family:var(--serif);font-weight:500;color:var(--ink);line-height:1.08;margin:0 0 .5em}
-h1{font-size:clamp(32px,4.4vw,54px);letter-spacing:-.01em}
-h2{font-size:clamp(26px,3vw,36px);letter-spacing:-.005em}
+h1{font-size:clamp(30px,3.6vw,46px);letter-spacing:-.01em}
+h2{font-size:clamp(24px,2.6vw,32px);letter-spacing:-.005em}
 h3{font-size:21px}
 h1 em,h2 em{color:var(--rust)}
-.lead{font-size:20px;color:var(--muted);max-width:760px}
+.lead{font-size:18px;color:var(--muted);max-width:760px}
 .muted{color:var(--muted)}
 
 /* sections */
@@ -82,7 +82,7 @@ section.alt{background:var(--bg2)}
 
 .steps{list-style:none;padding:0;margin:0;counter-reset:s}
 .steps li{display:grid;grid-template-columns:96px 1fr;gap:20px;padding:22px 0;border-top:1px solid var(--line)}
-.steps li b.t{font-family:var(--serif);font-size:24px;font-weight:500;color:var(--rust)}
+.steps li b.t{font-family:var(--serif);font-size:20px;font-weight:500;color:var(--rust)}
 
 .callout{border-left:3px solid var(--rust);background:#fff;padding:22px 26px;margin:28px 0}
 
@@ -90,9 +90,9 @@ section.alt{background:var(--bg2)}
 .cal{list-style:none;padding:0;margin:0}
 .cal li{display:grid;grid-template-columns:110px 1fr auto;gap:24px;align-items:center;padding:22px 0;border-top:1px solid var(--line)}
 .cal .d{font-family:var(--serif);line-height:1}
-.cal .d b{display:block;font-size:40px;font-weight:500}
+.cal .d b{display:block;font-size:34px;font-weight:500}
 .cal .d span{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.cal h3{font-size:22px;margin:0 0 4px}
+.cal h3{font-size:20px;margin:0 0 4px}
 .cal .meta{font-size:15px;color:var(--muted)}
 .pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border:1px solid var(--line);border-radius:99px;margin-right:6px;background:#fff}
 .month{font-family:var(--serif);font-size:25px;margin:48px 0 4px;text-transform:capitalize}
@@ -102,10 +102,10 @@ section.alt{background:var(--bg2)}
 .post-card{background:#fff;border:1px solid var(--line);text-decoration:none;color:inherit;display:flex;flex-direction:column}
 .post-card img{aspect-ratio:3/2;object-fit:cover;width:100%}
 .post-card div{padding:22px 24px 26px}
-.post-card h3{font-size:24px;margin:6px 0 8px}
+.post-card h3{font-size:21px;margin:6px 0 8px}
 .post-card:hover h3{color:var(--rust)}
 .article{max-width:740px;margin:0 auto}
-.article p,.article li{font-size:19px}
+.article p,.article li{font-size:17px}
 .article h2{font-size:27px;margin-top:1.4em}
 .article .cover{width:100%;aspect-ratio:16/9;object-fit:cover;margin:32px 0}
 
