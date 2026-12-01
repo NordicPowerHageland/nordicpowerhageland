@@ -28,23 +28,57 @@
 
 <section class="alt" id="schrijf"><div class="wrap split">
   <div><p class="eyebrow">Voor leden</p><h2>Schrijf zelf een <em>verhaal</em></h2>
-  <p>Een mooie tocht, een grappig moment of een tip voor de anderen? Schrijf het hier. Na het versturen opent je mailprogramma met je verhaal erin: voeg daar je foto's toe als bijlage en klik op verzenden.</p>
+  <p>Een mooie tocht, een grappig moment of een tip voor de anderen? Schrijf het hier en voeg gerust een paar foto's toe.</p>
   <p class="muted">We lezen elk verhaal na voor het op de website komt.</p></div>
-  <form class="lock" id="blogform" style="max-width:none">
-    <label for="bf-naam"><b>Je naam</b></label><input id="bf-naam" required>
-    <label for="bf-titel"><b>Titel</b></label><input id="bf-titel" required>
+  <div>
+  <div class="callout" id="bf-bedankt" hidden style="margin:0"><h3>Bedankt voor je verhaal!</h3><p>We hebben het goed ontvangen. We lezen het na en plaatsen het zo snel mogelijk op de site.</p><a class="btn ghost small" href="blog.html#schrijf">Nog een verhaal schrijven</a></div>
+  <form class="lock" id="blogform" style="max-width:none" action="https://formsubmit.co/info@nordicpowerhageland.be" method="POST" enctype="multipart/form-data">
+    <input type="hidden" name="_subject" id="bf-subject" value="Nieuw blogverhaal">
+    <input type="hidden" name="_next" id="bf-next" value="">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_template" value="table">
+    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+    <label for="bf-naam"><b>Je naam</b></label><input id="bf-naam" name="Naam" required>
+    <label for="bf-email"><b>Je e-mailadres</b> <span class="muted" style="font-weight:400">(niet zichtbaar op de site)</span></label><input id="bf-email" name="email" type="email" required>
+    <label for="bf-titel"><b>Titel</b></label><input id="bf-titel" name="Titel" required>
     <label for="bf-tekst"><b>Je verhaal</b></label>
-    <textarea id="bf-tekst" required rows="9" style="width:100%;font:inherit;padding:14px;border:1px solid var(--line);margin:8px 0 16px;background:var(--bg)"></textarea>
-    <button class="btn" type="submit">Verstuur via e-mail →</button>
-    <p class="muted" style="font-size:14px;margin:14px 0 0">Opent er niets? Mail je verhaal en foto's dan naar <b>info@nordicpowerhageland.be</b>, of stuur ze via WhatsApp.</p>
+    <textarea id="bf-tekst" name="Verhaal" required rows="9" style="width:100%;font:inherit;padding:14px;border:1px solid var(--line);margin:8px 0 16px;background:var(--bg)"></textarea>
+    <label for="bf-fotos"><b>Foto's</b> <span class="muted" style="font-weight:400">(maximaal 5)</span></label>
+    <input id="bf-fotos" name="attachment" type="file" accept="image/*" multiple>
+    <div class="err" id="bf-err"></div>
+    <button class="btn" type="submit" id="bf-knop">Verstuur je verhaal →</button>
   </form>
+  </div>
 </div></section>
 <script>
-document.getElementById("blogform").addEventListener("submit",e=>{e.preventDefault();
-  const n=document.getElementById("bf-naam").value.trim(),t=document.getElementById("bf-titel").value.trim(),x=document.getElementById("bf-tekst").value.trim();
-  const body="Titel: "+t+"\n\n"+x+"\n\nGeschreven door: "+n+"\n\n(Vergeet je foto's niet als bijlage toe te voegen.)";
-  location.href="mailto:info@nordicpowerhageland.be?subject="+encodeURIComponent("Blogverhaal: "+t)+"&body="+encodeURIComponent(body);
+{
+const f=document.getElementById("blogform"),knop=document.getElementById("bf-knop"),err=document.getElementById("bf-err");
+if(new URLSearchParams(location.search).has("bedankt")){f.hidden=true;document.getElementById("bf-bedankt").hidden=false;}
+function verklein(file){return new Promise(res=>{
+  if(!file.type.startsWith("image/")) return res(file);
+  const img=new Image(),url=URL.createObjectURL(file);
+  img.onload=()=>{const m=1600,sc=Math.min(1,m/Math.max(img.width,img.height));
+    const c=document.createElement("canvas");c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
+    c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+    c.toBlob(b=>res(b?new File([b],file.name.replace(/\.[^.]+$/,"")+".jpg",{type:"image/jpeg"}):file),"image/jpeg",0.8);};
+  img.onerror=()=>{URL.revokeObjectURL(url);res(file);};img.src=url;});}
+f.addEventListener("submit",async e=>{
+  e.preventDefault();err.textContent="";
+  const inp=document.getElementById("bf-fotos");
+  if(inp.files.length>5){err.textContent="Kies maximaal 5 foto's.";return;}
+  knop.disabled=true;knop.textContent="Even geduld…";
+  try{
+    if(inp.files.length&&window.DataTransfer){const dt=new DataTransfer();
+      for(const fl of inp.files) dt.items.add(await verklein(fl));
+      let tot=0;for(const fl of dt.files) tot+=fl.size;
+      if(tot>9.5*1024*1024){err.textContent="De foto's zijn samen te groot. Kies er minder.";knop.disabled=false;knop.textContent="Verstuur je verhaal →";return;}
+      inp.files=dt.files;}
+  }catch(x){}
+  document.getElementById("bf-subject").value="Blogverhaal: "+document.getElementById("bf-titel").value;
+  document.getElementById("bf-next").value=location.href.split("?")[0].split("#")[0]+"?bedankt=1#schrijf";
+  f.submit();
 });
+}
 </script>
 
 </main>
