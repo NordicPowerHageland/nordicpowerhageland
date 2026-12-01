@@ -23,6 +23,7 @@ const ZONDAGSTAPPEN = [
   { datum: "2027-02-21", titel: "Heuvelstap met uitzicht", plaats: "Hoegaarden", km: "7–11", tempo: "Goed tempo" },
   { datum: "2027-02-28", titel: "Techniekstap: hellingen en afdalingen", plaats: "Gingelom", km: "7–11", tempo: "Met techniekstops" },
   { datum: "2027-03-07", titel: "Voorjaarsstap door de bloesems", plaats: "Glabbeek", km: "7–11", tempo: "Goed tempo" },
+  { datum: "2027-03-14", titel: "Opfrisles nordic walking", plaats: "", km: "", tempo: "Techniek", noot: "Opfrisles voor de groep Nordic Power Hageland." },
 ];
 
 const OPEN_ACTIVITEITEN = [
@@ -47,9 +48,9 @@ function item(a, open){
   return `<li>
     <div class="d"><b>${d.getDate()}</b><span>${KORT[d.getMonth()]}</span></div>
     <div><h3>${esc(a.titel)}</h3>
-      <div class="meta">${esc(a.plaats)}${a.adres ? " · <b>Vertrek:</b> "+esc(a.adres) : ""} · ${uur}${a.noot ? " · "+esc(a.noot) : ""}</div>
+      <div class="meta">${esc(a.plaats||"Plaats volgt")}${a.adres ? " · <b>Vertrek:</b> "+esc(a.adres) : ""} · ${uur}${a.noot ? " · "+esc(a.noot) : ""}</div>
       <div style="margin-top:8px">${pills}</div></div>
-    <div class="r"><a class="btn ghost small" href="${maps}" target="_blank" rel="noopener">Route</a></div>
+    ${(a.adres||a.plaats) ? `<div class="r"><a class="btn ghost small" href="${maps}" target="_blank" rel="noopener">Route</a></div>` : ""}
   </li>`;
 }
 function komend(lijst){ const t=vandaag(); return lijst.filter(a=>parse(a.datum)>=t); }
