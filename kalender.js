@@ -8,21 +8,21 @@
 const SHEET_CSV = ""; /* link "Publiceren op internet" (CSV) */
 
 const ZONDAGSTAPPEN = [
-  { datum: "2026-11-29", titel: "Stap langs de Gete", plaats: "Zoutleeuw", km: "6,5", tempo: "Goed tempo" },
-  { datum: "2026-12-06", titel: "Heuvels en holle wegen", plaats: "Hoegaarden", km: "7", tempo: "Goed tempo" },
-  { datum: "2026-12-13", titel: "Techniekstap: de volledige beweging", plaats: "Tienen", km: "5,5", tempo: "Met techniekstops", noot: "Extra tijd voor afzet en armzwaai." },
-  { datum: "2026-12-20", titel: "Winterstap door de vallei", plaats: "Landen", km: "6", tempo: "Goed tempo" },
-  { datum: "2026-12-27", titel: "Laatste stap van het jaar", plaats: "Linter", km: "6", tempo: "Goed tempo", noot: "Achteraf warme chocomelk." },
-  { datum: "2027-01-03", titel: "Nieuwjaarsstap", plaats: "Tienen", km: "6,5", tempo: "Goed tempo" },
-  { datum: "2027-01-10", titel: "Boomgaarden en veldwegen", plaats: "Glabbeek", km: "7", tempo: "Goed tempo" },
-  { datum: "2027-01-17", titel: "Stap met extra aandacht voor houding", plaats: "Kortenaken", km: "5,5", tempo: "Met techniekstops" },
-  { datum: "2027-01-24", titel: "Bos en beek", plaats: "Geetbets", km: "6,5", tempo: "Goed tempo" },
-  { datum: "2027-01-31", titel: "Veldwegenstap", plaats: "Zoutleeuw", km: "7", tempo: "Goed tempo" },
-  { datum: "2027-02-07", titel: "Tussen de akkers van Haspengouw", plaats: "Hannuit", km: "6,5", tempo: "Goed tempo" },
-  { datum: "2027-02-14", titel: "Stap voor twee", plaats: "Tienen", km: "6", tempo: "Goed tempo", noot: "Breng gerust iemand mee." },
-  { datum: "2027-02-21", titel: "Heuvelstap met uitzicht", plaats: "Hoegaarden", km: "7", tempo: "Goed tempo" },
-  { datum: "2027-02-28", titel: "Techniekstap: hellingen en afdalingen", plaats: "Gingelom", km: "6", tempo: "Met techniekstops" },
-  { datum: "2027-03-07", titel: "Voorjaarsstap door de bloesems", plaats: "Glabbeek", km: "7", tempo: "Goed tempo" },
+  { datum: "2026-11-29", titel: "Stap langs de Gete", plaats: "Zoutleeuw", km: "7–11", tempo: "Goed tempo" },
+  { datum: "2026-12-06", titel: "Heuvels en holle wegen", plaats: "Hoegaarden", km: "7–11", tempo: "Goed tempo" },
+  { datum: "2026-12-13", titel: "Techniekstap: de volledige beweging", plaats: "Tienen", km: "7–11", tempo: "Met techniekstops", noot: "Extra tijd voor afzet en armzwaai." },
+  { datum: "2026-12-20", titel: "Winterstap door de vallei", plaats: "Landen", km: "7–11", tempo: "Goed tempo" },
+  { datum: "2026-12-27", titel: "Laatste stap van het jaar", plaats: "Linter", km: "7–11", tempo: "Goed tempo", noot: "Achteraf warme chocomelk." },
+  { datum: "2027-01-03", titel: "Nieuwjaarsstap", plaats: "Tienen", km: "7–11", tempo: "Goed tempo" },
+  { datum: "2027-01-10", titel: "Boomgaarden en veldwegen", plaats: "Glabbeek", km: "7–11", tempo: "Goed tempo" },
+  { datum: "2027-01-17", titel: "Stap met extra aandacht voor houding", plaats: "Kortenaken", km: "7–11", tempo: "Met techniekstops" },
+  { datum: "2027-01-24", titel: "Bos en beek", plaats: "Geetbets", km: "7–11", tempo: "Goed tempo" },
+  { datum: "2027-01-31", titel: "Veldwegenstap", plaats: "Zoutleeuw", km: "7–11", tempo: "Goed tempo" },
+  { datum: "2027-02-07", titel: "Tussen de akkers van Haspengouw", plaats: "Hannuit", km: "7–11", tempo: "Goed tempo" },
+  { datum: "2027-02-14", titel: "Stap voor twee", plaats: "Tienen", km: "7–11", tempo: "Goed tempo", noot: "Breng gerust iemand mee." },
+  { datum: "2027-02-21", titel: "Heuvelstap met uitzicht", plaats: "Hoegaarden", km: "7–11", tempo: "Goed tempo" },
+  { datum: "2027-02-28", titel: "Techniekstap: hellingen en afdalingen", plaats: "Gingelom", km: "7–11", tempo: "Met techniekstops" },
+  { datum: "2027-03-07", titel: "Voorjaarsstap door de bloesems", plaats: "Glabbeek", km: "7–11", tempo: "Goed tempo" },
 ];
 
 const OPEN_ACTIVITEITEN = [
