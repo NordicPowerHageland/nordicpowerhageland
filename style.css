@@ -133,3 +133,6 @@ section.alt{background:var(--bg2)}
 .site-footer .bottom{border-top:1px solid rgba(255,255,255,.18);margin-top:44px;padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:#B9C7BD}
 .foot-logo{background:var(--bg);display:inline-block;padding:10px 14px;margin-bottom:16px}
 .foot-logo img{height:54px;mix-blend-mode:multiply}
+
+.steps.wide li{grid-template-columns:150px 1fr}
+@media (max-width:600px){.steps.wide li{grid-template-columns:1fr;gap:4px}}
