@@ -3,72 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Leden — Nordic Power Hageland</title>
-<meta name="description" content="Afgeschermde pagina voor leden van Nordic Power Hageland.">
-<link rel="icon" href="logo.jpg">
+<title>Nordic Power Hageland — binnenkort online</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<style>
+.wacht{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 24px;text-align:center}
+.wacht .box{max-width:620px}
+.wacht img.logo{height:90px;width:auto;margin:0 auto 36px;mix-blend-mode:multiply}
+.wacht img.foto{width:100%;aspect-ratio:16/9;object-fit:cover;margin:32px 0}
+</style>
 </head>
 <body>
-<a class="skip" href="#inhoud">Naar de inhoud</a>
-<header class="site-header"><div class="wrap">
-  <a class="brand" href="index.html" aria-label="Nordic Power Hageland — home"><img src="logo.jpg" alt="Nordic Power Hageland"></a>
-  <nav class="nav" id="nav"><a href="index.html">Home</a><a href="nordic-walking.html">Nordic walking</a><a href="kalender.html">Kalender</a><a href="blog.html">Blog</a><a href="info.html">Info</a><a href="leden.html" aria-current=page>Leden</a><a class="btn small" href="info.html#lid-worden">Word lid →</a></nav>
-  <button class="menu-btn" aria-label="Menu" aria-controls="nav" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
-</div></header>
-<main id="inhoud">
-
-<section class="hero"><div class="wrap">
-  <p class="eyebrow">Leden</p><h1>Alleen voor <em>leden</em>.</h1>
-  <div id="slot"><p class="lead">Startplaatsen, afspraken en nieuws van de club. Vul het clubwachtwoord in.</p>
-  <form class="lock" id="lock" autocomplete="off"><label for="ww"><b>Clubwachtwoord</b></label>
-    <input id="ww" type="password" placeholder="Wachtwoord" required>
-    <div class="err" id="err"></div><button class="btn" type="submit">Ontgrendel →</button>
-    <p class="muted" style="font-size:14px;margin-bottom:0">Na het invullen blijft de pagina 12 uur open op dit toestel. Geen wachtwoord? Mail naar <a href="mailto:info@nordicpowerhageland.be">info@nordicpowerhageland.be</a>.</p></form></div>
-  <div id="ledeninhoud" hidden></div>
-</div></section>
-<script>
-const DATA={"s": "mDGU3fUWpLA7P/0BVYxsJw==", "i": "RDrKI8frZnuY/jvj", "c": "A4kvAcIl9hZqLABl8rn8h5GjVypwrFcpzWVY+0h0p0n+rIQZy0ylJlZ6LKRxr8JM3V4KJ2YWXNwKl2Ux9t5wT+furtz9fSWQQnO7GKyrYQFNgLIS0SaYeCIRCcPsxHnCCX4GwJmX2fkdAgwh0ggx/RXeiCmE5zDvxUWpws5wu1pSWRbndpoP+ObieZq2gi3IlPRYjwNIngwd5qxdvzehuyMdhaQAvZ2eaJypiqfj7twtTy9WjZE/HTVjVeCqzS7nypgx1hspP9OE4JbYQcJ51sg7qSB29EaAArHdAOY2KRmIY1KpSEgMvSicefDE8roh5jBt3eK+J9ubWESN6FBhNlPbQZPY8oSnVQVM0g3yJk7NIEcITn3hUuhnXXEkkloKR0NEvRltQuD47sNfUKVuK/6g6AmXgIG1EwlPrQsRbCjQHmCRPtrI7kvMDdlV3o5PyhkMNHpz0BkzjG/q2Bg+sRe0lldLEIhD6/clJVtTbFAgrUqkIIduxde8WbUNVmRyvI19gPOQWnTIHCNMQ8cmQVBw7vuRs+WtvRA1J+Y1kG0Zj16/+jH+J3bDP4/knw8nd1ZCTNamuM1WACoR/G6dKZt8jhdQ5c/GgWal/uWs4nopk0L7akDGk5egEQvZWs7JAPShz5IUXdmNLsi2/YNEfp8uKkh++FpJDjr1MTMo7L0JooKDmH+Ttd0cgnDT+NDWMZtFiBpaoMl8ESYaZkYTIPTSeP3HZE9bJXknJpajbaRf0KOwXMRhmjcy10ElaPBNT5106F1s0W4bf3chW6ypt/k2r/dCrj9CviEuBTj+cup0Wsbs+yDoYrzpZblRotyRrzGfkUHtwAw91HDVQPXo6XWHYm+ovUx/UomkmN/FRTZuy4VRTJ2cUGSIoQL7kYGdS0sYec+8uhEhw7T/2a9dnd6WD93GH75cafxQW5Vg4XeEDxIuWJ64u9fGI3248doSYNXiS6RiQU+7QI/jpHz3e+Ua4iBSFuaKfpiddAtsdbUBZ4W7nT+7Dp2Tg/ox4Sk5mGHjHTyTZYL9BkOJ6ZLbPt3tJbYM1dRI2Fz1kktFsWYXz7kbW8UKK++r0Dof+xSAeCVlOEmxfD1uMMDCmcYe1eN/maw1Y9xd3E5hsR2spgaQjuyl9oD8DFSYqiVFi9AXg3mFWKE7RojIdlUG5IJQqAKiJSMawSSxsmQGOoe9UXwRaWE9o4HoCrjG+TAjzNSqHLXi8RWswgEpa7apyK9gk9DH6OYAOS9MzO5G7sRZAMmZdx1b2Zt509t4LwB6r1bQrm3G2Dw="};
-const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-async function ontsleutel(ww){
-  const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(ww),"PBKDF2",false,["deriveKey"]);
-  const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(DATA.s),iterations:200000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
-  const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(DATA.i)},key,b64(DATA.c));
-  return new TextDecoder().decode(pt);
-}
-function toon(html){document.getElementById("slot").hidden=true;const el=document.getElementById("ledeninhoud");el.innerHTML=html;el.hidden=false;toonLedenKal();}
-const DAGEN=["zondag","maandag","dinsdag","woensdag","donderdag","vrijdag","zaterdag"];
-async function toonLedenKal(){
-  const k=document.getElementById("leden-kal"); if(!k) return; if(typeof ZONDAGSTAPPEN==="undefined"){window.addEventListener("load",toonLedenKal,{once:true});return;}
-  try{ if(typeof laadSheet==="function") await laadSheet(); }catch(e){}
-  const l=komend(ZONDAGSTAPPEN).slice(0,6);
-  if(!l.length){k.innerHTML='<p class="muted">Nieuwe data volgen binnenkort.</p>';return;}
-  k.innerHTML='<ul class="steps wide">'+l.map(a=>{const d=parse(a.datum);
-    return `<li><b class="t">${DAGEN[d.getDay()]} ${d.getDate()} ${KORT[d.getMonth()]}</b><span>${esc(a.titel)} · ${esc(a.plaats||"plaats volgt")} · ${a.adres?"<b>Vertrek:</b> <a href='https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(a.adres)+"' target='_blank' rel='noopener'>"+esc(a.adres)+"</a>":"startplaats volgt"}${a.ledennoot?"<br><i>"+esc(a.ledennoot)+"</i>":""}</span></li>`;}).join("")+'</ul>';
-}
-async function probeer(ww,bewaar){
-  try{const h=await ontsleutel(ww);toon(h);if(bewaar){try{localStorage.setItem("np_ww",JSON.stringify({w:ww,t:Date.now()}));}catch(e){}}return true;}
-  catch(e){return false;}
-}
-document.getElementById("lock").addEventListener("submit",async e=>{e.preventDefault();
-  const ok=await probeer(document.getElementById("ww").value,true);
-  if(!ok)document.getElementById("err").textContent="Dat wachtwoord klopt niet.";});
-try{const s=JSON.parse(localStorage.getItem("np_ww")||"null");
-  if(s&&Date.now()-s.t<12*3600*1000)probeer(s.w,false);else localStorage.removeItem("np_ww");}catch(e){}
-</script>
-
-</main>
-<footer class="site-footer"><div class="wrap">
-  <div class="cols">
-    <div><a class="foot-logo" href="index.html"><img src="logo.jpg" alt="Nordic Power Hageland"></a>
-      <p>Een nordic walkingclub voor stappers uit het Hageland en Waals Haspengouw. Elke zondag buiten, met twee stokken en een vast ritme.</p></div>
-    <div><h4>Navigatie</h4><ul><li><a href="index.html">Home</a></li><li><a href="nordic-walking.html">Nordic walking</a></li><li><a href="kalender.html">Kalender</a></li><li><a href="blog.html">Blog</a></li><li><a href="info.html">Info</a></li><li><a href="leden.html">Leden</a></li></ul></div>
-    <div><h4>Praktisch</h4><ul><li>Zondag 10.00–11.30 u</li><li>Wisselende startplaatsen</li><li>Zondagactiviteiten voor leden</li><li>Lessen: <a href="https://www.hero.be/pages/nordic-power" target="_blank" rel="noopener">hero.be</a></li><li>Aangesloten bij <a href="https://www.ynwa.be" target="_blank" rel="noopener">YNWA vzw</a></li></ul></div>
-    <div><h4>Contact</h4><ul><li><a href="mailto:info@nordicpowerhageland.be">info@nordicpowerhageland.be</a></li></ul><p><a class="btn small" href="info.html#lid-worden">Word lid →</a></p></div>
-  </div>
-  <div class="bottom"><span>© 2026 Nordic Power Hageland</span><span>Met steun van <a href="https://www.hero.be" target="_blank" rel="noopener">Hero</a></span></div>
-</div></footer>
-<script src="kalender.js"></script>
+<main class="wacht"><div class="box">
+  <img class="logo" src="/logo.jpg" alt="Nordic Power Hageland">
+  <p class="eyebrow" style="justify-content:center">Binnenkort online</p>
+  <h1>Onze nieuwe website is <em>bijna klaar</em>.</h1>
+  <p class="lead" style="margin:0 auto">Elke zondag Nordic Walking in het Hageland en Waals Haspengouw. Nog even geduld: binnenkort vind je hier alles over onze activiteiten.</p>
+  <img class="foto" src="/groep-sneeuw.jpg" alt="Leden van Nordic Power Hageland met stokken op een besneeuwd veld">
+  <p>Vragen? Mail naar <a href="mailto:info@nordicpowerhageland.be">info@nordicpowerhageland.be</a></p>
+  <p class="muted" style="font-size:14px">Aangesloten bij YNWA vzw · Met steun van <a href="https://www.hero.be" target="_blank" rel="noopener">Hero</a></p>
+</div></main>
 </body>
 </html>
