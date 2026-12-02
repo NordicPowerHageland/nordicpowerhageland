@@ -37,7 +37,7 @@ function item(a, open, leden){
     .map(p=>`<span class="pill">${esc(p)}</span>`).join("");
   const doel = leden && a.adres ? a.adres : a.plaats;
   const maps = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(doel||"");
-  const vertrek = leden ? `<div class="meta"><b>Vertrek:</b> ${a.adres ? esc(a.adres) : "startplaats volgt"}</div>` + ((a.organisator||a.begeleiding) ? `<div class="meta">${[a.organisator ? "<b>Organisator:</b> "+esc(a.organisator) : "", a.begeleiding ? "<b>Begeleiding:</b> "+esc(a.begeleiding) : ""].filter(Boolean).join(" · ")}</div>` : "") + (a.ledennoot ? `<div class="meta"><i>${esc(a.ledennoot)}</i></div>` : "") : "";
+  const vertrek = leden ? `<div class="meta"><b>Vertrek:</b> ${a.adres ? esc(a.adres) : "startplaats volgt"}</div>` + wie(a) + (a.ledennoot ? `<div class="meta"><i>${esc(a.ledennoot)}</i></div>` : "") : "";
   return `<li>
     <div class="d"><span class="wd">${DAG_KORT[d.getDay()]}</span><b>${d.getDate()}</b><span>${KORT[d.getMonth()]}</span></div>
     <div><h3>${esc(a.titel)}</h3>
@@ -45,6 +45,12 @@ function item(a, open, leden){
       <div style="margin-top:8px">${pills}</div></div>
     ${doel && doel!=="nog te bepalen" ? `<div class="r"><a class="btn ghost small" href="${maps}" target="_blank" rel="noopener">Route</a></div>` : ""}
   </li>`;
+}
+function wie(a){
+  const o=(a.organisator||"").trim(), b=(a.begeleiding||"").trim();
+  if(!o && !b) return "";
+  if(o && b && o.toLowerCase()===b.toLowerCase()) return `<div class="meta"><b>Organisatie en begeleiding:</b> ${esc(o)}</div>`;
+  return `<div class="meta">${[o ? "<b>Organisator:</b> "+esc(o) : "", b ? "<b>Begeleiding:</b> "+esc(b) : ""].filter(Boolean).join(" · ")}</div>`;
 }
 function renderLeden(el){
   const items = komend(ZONDAGSTAPPEN);
