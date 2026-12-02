@@ -15,9 +15,9 @@ const ZONDAGSTAPPEN = [
   {"datum": "2027-01-17", "titel": "Welkom 2027: nieuwjaarswandeling met drink", "plaats": "Tienen", "km": "7–11", "tempo": "Goed tempo", "uur": "10.00–11.30 u", "alleenLeden": true},
   {"datum": "2027-02-07", "titel": "Tussen de akkers van Haspengouw", "plaats": "Hannuit", "km": "7–11", "tempo": "Goed tempo", "uur": "10.00–11.30 u"},
   {"datum": "2027-02-14", "titel": "Stap voor twee", "plaats": "Tienen", "km": "7–11", "tempo": "Goed tempo", "uur": "10.00–11.30 u", "noot": "Breng gerust iemand mee."},
-  {"datum": "2027-02-28", "titel": "Stappen in Zelem met Luc en Andrea", "plaats": "Halen (Zelem)", "km": "7–11", "tempo": "Goed tempo", "uur": "10.00–11.30 u", "noot": "Achteraf een drankje.", "alleenLeden": true, "begeleiding": "Luc en Andrea"},
-  {"datum": "2027-03-14", "titel": "Opfrisles Nordic Walking (ALFA-techniek)", "plaats": "nog te bepalen", "tempo": "Rustig, techniek", "uur": "10.00–11.30 u", "ledennoot": "€5 per persoon, ter plaatse te betalen", "alleenLeden": true, "begeleiding": "Tomasz"},
-  {"datum": "2027-12-05", "titel": "YNWA-maandwalking in Jodoigne", "plaats": "Geldenaken (Jodoigne)", "km": "8 - 10 - 15", "tempo": "Goed tempo", "uur": "9.30 u", "begeleiding": "Nordic Power Hageland"},
+  {"datum": "2027-02-28", "titel": "Stappen in Zelem met Luc en Andrea", "plaats": "Halen (Zelem)", "km": "7–11", "tempo": "Goed tempo", "uur": "10.00–11.30 u", "noot": "Achteraf een drankje.", "alleenLeden": true, "begeleiding": "Luc en Andrea", "organisator": "Luc en Andrea"},
+  {"datum": "2027-03-14", "titel": "Opfrisles Nordic Walking (ALFA-techniek)", "plaats": "nog te bepalen", "tempo": "Rustig, techniek", "uur": "10.00–11.30 u", "ledennoot": "€5 per persoon, ter plaatse te betalen", "alleenLeden": true, "begeleiding": "Tomasz", "organisator": "Tomasz"},
+  {"datum": "2027-12-05", "titel": "YNWA-maandwalking in Jodoigne", "plaats": "Geldenaken (Jodoigne)", "km": "8 - 10 - 15", "tempo": "Goed tempo", "uur": "9.30 u", "organisator": "Nordic Power Hageland"},
 ]
 
 const OPEN_ACTIVITEITEN = [
