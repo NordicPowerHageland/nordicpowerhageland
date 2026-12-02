@@ -48,7 +48,6 @@ function item(a, open, leden){
 }
 function wie(a){
   const o=(a.organisator||"").trim(), b=(a.begeleiding||"").trim();
-  if(o && b && o.toLowerCase()===b.toLowerCase()) return `<div class="meta"><b>Organisatie en begeleiding:</b> ${esc(o)}</div>`;
   return `<div class="meta"><b>Organisator:</b> ${o ? esc(o) : "volgt"}</div><div class="meta"><b>Begeleiding:</b> ${b ? esc(b) : "volgt"}</div>`;
 }
 function renderLeden(el){
