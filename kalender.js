@@ -3,7 +3,7 @@
    De kalender wordt automatisch geladen uit de Google Sheet
    "Kalender Nordic Power Hageland (website)".
    Openbare kalender: gemeente, titel, km, tempo, uur, opmerking.
-   Enkel ledenpagina: vertrekplaats, "opmerking leden" en "begeleiding".
+   Enkel ledenpagina: vertrekplaats, "opmerking leden", "begeleiding" en "organisator".
    Kolom "tonen op": "Kalender en leden" of "Leden" (alleen ledenpagina).
    Lukt het laden niet, dan toont de site de lijst hieronder.
    ========================================================== */
@@ -37,7 +37,7 @@ function item(a, open, leden){
     .map(p=>`<span class="pill">${esc(p)}</span>`).join("");
   const doel = leden && a.adres ? a.adres : a.plaats;
   const maps = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(doel||"");
-  const vertrek = leden ? `<div class="meta"><b>Vertrek:</b> ${a.adres ? esc(a.adres) : "startplaats volgt"}</div>` + (a.begeleiding ? `<div class="meta"><b>Begeleiding:</b> ${esc(a.begeleiding)}</div>` : "") + (a.ledennoot ? `<div class="meta"><i>${esc(a.ledennoot)}</i></div>` : "") : "";
+  const vertrek = leden ? `<div class="meta"><b>Vertrek:</b> ${a.adres ? esc(a.adres) : "startplaats volgt"}</div>` + ((a.organisator||a.begeleiding) ? `<div class="meta">${[a.organisator ? "<b>Organisator:</b> "+esc(a.organisator) : "", a.begeleiding ? "<b>Begeleiding:</b> "+esc(a.begeleiding) : ""].filter(Boolean).join(" · ")}</div>` : "") + (a.ledennoot ? `<div class="meta"><i>${esc(a.ledennoot)}</i></div>` : "") : "";
   return `<li>
     <div class="d"><span class="wd">${DAG_KORT[d.getDay()]}</span><b>${d.getDate()}</b><span>${KORT[d.getMonth()]}</span></div>
     <div><h3>${esc(a.titel)}</h3>
@@ -94,7 +94,7 @@ async function laadSheet(){
     rows.forEach(r=>{
       const g=n=>{const i=col(n);return i<0?"":(r[i]||"").trim();};
       const datum=normDatum(g("datum")); if(!datum||!g("titel")) return;
-      const a={datum,titel:g("titel"),plaats:g("gemeente"),adres:g("vertrekplaats"),km:g("km"),tempo:g("tempo"),uur:g("uur"),noot:g("opmerking"),ledennoot:g("opmerking leden"),begeleiding:g("begeleiding")||g("organisatie"),alleenLeden:/^\s*(alleen\s*)?leden\s*$/i.test(g("tonen op"))};
+      const a={datum,titel:g("titel"),plaats:g("gemeente"),adres:g("vertrekplaats"),km:g("km"),tempo:g("tempo"),uur:g("uur"),noot:g("opmerking"),ledennoot:g("opmerking leden"),begeleiding:g("begeleiding"),organisator:g("organisator")||g("organisatie"),alleenLeden:/^\s*(alleen\s*)?leden\s*$/i.test(g("tonen op"))};
       (g("soort").toLowerCase().startsWith("open")?o:z).push(a);
     });
     const sorteer=l=>l.sort((a,b)=>a.datum.localeCompare(b.datum));
