@@ -4,7 +4,7 @@
    "Kalender Nordic Power Hageland (website)".
    Openbare kalender: gemeente, titel, km, tempo, uur, opmerking.
    Enkel ledenpagina: vertrekplaats en "opmerking leden".
-   Kolom "tonen op": "Kalender en ledenpagina" of "Alleen ledenpagina".
+   Kolom "tonen op": "Kalender en leden" of "Leden" (alleen ledenpagina).
    Lukt het laden niet, dan toont de site de lijst hieronder.
    ========================================================== */
 const SHEET_CSV = ""; /* link "Publiceren op internet" (CSV) */
@@ -17,22 +17,16 @@ const ZONDAGSTAPPEN = [
   {"datum": "2026-12-27", "titel": "Laatste stap van het jaar", "plaats": "Linter", "km": "7–11", "tempo": "Goed tempo", "noot": "Achteraf warme chocomelk."},
   {"datum": "2027-01-03", "titel": "Nieuwjaarsstap", "plaats": "Tienen", "km": "7–11", "tempo": "Goed tempo"},
   {"datum": "2027-01-10", "titel": "Boomgaarden en veldwegen", "plaats": "Glabbeek", "km": "7–11", "tempo": "Goed tempo"},
-  {"datum": "2027-01-17", "titel": "Welkom 2027 wandeling met nieuwjaarsdrink", "plaats": "Tienen", "km": "7–11", "tempo": "Goed tempo"},
+  {"datum": "2027-01-17", "titel": "Welkom 2027 wandeling met nieuwjaarsdrink", "plaats": "Tienen", "km": "7–11", "tempo": "Goed tempo", "alleenLeden": true},
   {"datum": "2027-01-24", "titel": "Bos en beek", "plaats": "Geetbets", "km": "7–11", "tempo": "Goed tempo"},
   {"datum": "2027-01-31", "titel": "Veldwegenstap", "plaats": "Zoutleeuw", "km": "7–11", "tempo": "Goed tempo"},
   {"datum": "2027-02-07", "titel": "Tussen de akkers van Haspengouw", "plaats": "Hannuit", "km": "7–11", "tempo": "Goed tempo"},
   {"datum": "2027-02-14", "titel": "Stap voor twee", "plaats": "Tienen", "km": "7–11", "tempo": "Goed tempo", "noot": "Breng gerust iemand mee."},
   {"datum": "2027-02-21", "titel": "Heuvelstap met uitzicht", "plaats": "Hoegaarden", "km": "7–11", "tempo": "Goed tempo"},
-  {"datum": "2027-02-28", "titel": "Begeleiding door Luc en Andrea", "plaats": "Zelem", "km": "7–11", "tempo": "Goed tempo", "noot": "Met drankje achteraf"},
+  {"datum": "2027-02-28", "titel": "Begeleiding door Luc en Andrea", "plaats": "Zelem", "km": "7–11", "tempo": "Goed tempo", "noot": "Met drankje achteraf", "alleenLeden": true},
   {"datum": "2027-03-07", "titel": "Voorjaarsstap door de bloesems", "plaats": "Glabbeek", "km": "7–11", "tempo": "Goed tempo"},
-  {"datum": "2027-03-14", "titel": "Opfrisles nordic walking", "plaats": "", "tempo": "Techniek", "noot": "Opfrisles voor de groep Nordic Power Hageland."},
+  {"datum": "2027-03-14", "titel": "Opfriesles", "plaats": "nog te bepalen", "tempo": "Goed tempo", "noot": "Tegen betaling", "alleenLeden": true},
 ]
-
-const OPEN_ACTIVITEITEN = [
-]
-
-/* ---------- hieronder niets aanpassen ---------- */
-const MAANDEN = ["januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"];
 const KORT = ["jan","feb","mrt","apr","mei","jun","jul","aug","sep","okt","nov","dec"];
 function vandaag(){ const d=new Date(); d.setHours(0,0,0,0); return d; }
 function parse(s){ const [y,m,d]=s.split("-").map(Number); return new Date(y,m-1,d); }
@@ -90,7 +84,7 @@ async function laadSheet(){
     rows.forEach(r=>{
       const g=n=>{const i=col(n);return i<0?"":(r[i]||"").trim();};
       const datum=normDatum(g("datum")); if(!datum||!g("titel")) return;
-      const a={datum,titel:g("titel"),plaats:g("gemeente"),adres:g("vertrekplaats"),km:g("km"),tempo:g("tempo"),uur:g("uur"),noot:g("opmerking"),ledennoot:g("opmerking leden"),alleenLeden:/^alleen/i.test(g("tonen op"))};
+      const a={datum,titel:g("titel"),plaats:g("gemeente"),adres:g("vertrekplaats"),km:g("km"),tempo:g("tempo"),uur:g("uur"),noot:g("opmerking"),ledennoot:g("opmerking leden"),alleenLeden:/^\s*(alleen\s*)?leden\s*$/i.test(g("tonen op"))};
       (g("soort").toLowerCase().startsWith("open")?o:z).push(a);
     });
     const sorteer=l=>l.sort((a,b)=>a.datum.localeCompare(b.datum));
