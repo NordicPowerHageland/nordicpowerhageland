@@ -25,23 +25,35 @@ const OPEN_ACTIVITEITEN = [
 
 /* ---------- hieronder niets aanpassen ---------- */
 const MAANDEN = ["januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"];
+const DAG_KORT = ["zo","ma","di","wo","do","vr","za"];
 const KORT = ["jan","feb","mrt","apr","mei","jun","jul","aug","sep","okt","nov","dec"];
 function vandaag(){ const d=new Date(); d.setHours(0,0,0,0); return d; }
 function parse(s){ const [y,m,d]=s.split("-").map(Number); return new Date(y,m-1,d); }
 function esc(s){ return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
-function item(a, open){
+function item(a, open, leden){
   const d=parse(a.datum);
   const uur = a.uur || "10.00–11.30 u";
-  const pills = [a.km ? a.km+" km" : null, a.tempo, open ? "Open voor iedereen" : "Leden"].filter(Boolean)
+  const pills = [a.km ? a.km+" km" : null, a.tempo, open ? "Open voor iedereen" : (leden && a.alleenLeden ? "Alleen leden" : "Leden")].filter(Boolean)
     .map(p=>`<span class="pill">${esc(p)}</span>`).join("");
-  const maps = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(a.plaats);
+  const doel = leden && a.adres ? a.adres : a.plaats;
+  const maps = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(doel||"");
+  const vertrek = leden ? `<div class="meta"><b>Vertrek:</b> ${a.adres ? esc(a.adres) : "startplaats volgt"}</div>` + (a.ledennoot ? `<div class="meta"><i>${esc(a.ledennoot)}</i></div>` : "") : "";
   return `<li>
-    <div class="d"><b>${d.getDate()}</b><span>${KORT[d.getMonth()]}</span></div>
+    <div class="d"><span class="wd">${DAG_KORT[d.getDay()]}</span><b>${d.getDate()}</b><span>${KORT[d.getMonth()]}</span></div>
     <div><h3>${esc(a.titel)}</h3>
-      <div class="meta">${esc(a.plaats||"Plaats volgt")} · ${uur}${a.noot ? " · "+esc(a.noot) : ""}</div>
+      <div class="meta">${esc(a.plaats||"Plaats volgt")} · ${uur}${a.noot ? " · "+esc(a.noot) : ""}</div>${vertrek}
       <div style="margin-top:8px">${pills}</div></div>
-    ${a.plaats ? `<div class="r"><a class="btn ghost small" href="${maps}" target="_blank" rel="noopener">Route</a></div>` : ""}
+    ${doel && doel!=="nog te bepalen" ? `<div class="r"><a class="btn ghost small" href="${maps}" target="_blank" rel="noopener">Route</a></div>` : ""}
   </li>`;
+}
+function renderLeden(el){
+  const items = komend(ZONDAGSTAPPEN);
+  if(!items.length){ el.innerHTML = '<p class="muted">Nieuwe data volgen binnenkort.</p>'; return; }
+  let html="", m=-1;
+  items.forEach(a=>{ const d=parse(a.datum); const k=d.getFullYear()*12+d.getMonth();
+    if(k!==m){ if(m!==-1) html+="</ul>"; html+=`<h3 class="month">${MAANDEN[d.getMonth()]} ${d.getFullYear()}</h3><ul class="cal">`; m=k; }
+    html+=item(a,false,true); });
+  el.innerHTML = html+"</ul>";
 }
 function komend(lijst){ const t=vandaag(); return lijst.filter(a=>parse(a.datum)>=t); }
 function renderLijst(el, lijst, open, max){

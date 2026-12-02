@@ -136,3 +136,4 @@ section.alt{background:var(--bg2)}
 
 .steps.wide li{grid-template-columns:150px 1fr}
 @media (max-width:600px){.steps.wide li{grid-template-columns:1fr;gap:4px}}
+.cal .d .wd{display:block;font-family:var(--sans,Inter,sans-serif);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--rust,#9C4F2D);margin-bottom:4px}
