@@ -8,30 +8,26 @@
 const SHEET_CSV = ""; /* link "Publiceren op internet" (CSV) */
 
 const ZONDAGSTAPPEN = [
-  { datum: "2026-11-29", titel: "Stap langs de Gete", plaats: "Zoutleeuw", km: "7–11", tempo: "Goed tempo" },
-  { datum: "2026-12-06", titel: "Heuvels en holle wegen", plaats: "Hoegaarden", km: "7–11", tempo: "Goed tempo" },
-  { datum: "2026-12-13", titel: "Techniekstap: de volledige beweging", plaats: "Tienen", km: "7–11", tempo: "Met techniekstops", noot: "Extra tijd voor afzet en armzwaai." },
-  { datum: "2026-12-20", titel: "Winterstap door de vallei", plaats: "Landen", km: "7–11", tempo: "Goed tempo" },
-  { datum: "2026-12-27", titel: "Laatste stap van het jaar", plaats: "Linter", km: "7–11", tempo: "Goed tempo", noot: "Achteraf warme chocomelk." },
-  { datum: "2027-01-03", titel: "Nieuwjaarsstap", plaats: "Tienen", km: "7–11", tempo: "Goed tempo" },
-  { datum: "2027-01-10", titel: "Boomgaarden en veldwegen", plaats: "Glabbeek", km: "7–11", tempo: "Goed tempo" },
-  { datum: "2027-01-17", titel: "Stap met extra aandacht voor houding", plaats: "Kortenaken", km: "7–11", tempo: "Met techniekstops" },
-  { datum: "2027-01-24", titel: "Bos en beek", plaats: "Geetbets", km: "7–11", tempo: "Goed tempo" },
-  { datum: "2027-01-31", titel: "Veldwegenstap", plaats: "Zoutleeuw", km: "7–11", tempo: "Goed tempo" },
-  { datum: "2027-02-07", titel: "Tussen de akkers van Haspengouw", plaats: "Hannuit", km: "7–11", tempo: "Goed tempo" },
-  { datum: "2027-02-14", titel: "Stap voor twee", plaats: "Tienen", km: "7–11", tempo: "Goed tempo", noot: "Breng gerust iemand mee." },
-  { datum: "2027-02-21", titel: "Heuvelstap met uitzicht", plaats: "Hoegaarden", km: "7–11", tempo: "Goed tempo" },
-  { datum: "2027-02-28", titel: "Techniekstap: hellingen en afdalingen", plaats: "Gingelom", km: "7–11", tempo: "Met techniekstops" },
-  { datum: "2027-03-07", titel: "Voorjaarsstap door de bloesems", plaats: "Glabbeek", km: "7–11", tempo: "Goed tempo" },
-  { datum: "2027-03-14", titel: "Opfrisles nordic walking", plaats: "", km: "", tempo: "Techniek", noot: "Opfrisles voor de groep Nordic Power Hageland." },
-];
+  {"datum": "2026-11-29", "titel": "Stap langs de Gete", "plaats": "Zoutleeuw", "km": "7–11", "tempo": "Goed tempo"},
+  {"datum": "2026-12-06", "titel": "Heuvels en holle wegen", "plaats": "Hoegaarden", "km": "7–11", "tempo": "Goed tempo"},
+  {"datum": "2026-12-13", "titel": "Techniekstap: de volledige beweging", "plaats": "Tienen", "km": "7–11", "tempo": "Goed tempo", "noot": "Extra tijd voor afzet en armzwaai."},
+  {"datum": "2026-12-20", "titel": "Winterstap door de vallei", "plaats": "Landen", "km": "7–11", "tempo": "Goed tempo"},
+  {"datum": "2026-12-27", "titel": "Laatste stap van het jaar", "plaats": "Linter", "km": "7–11", "tempo": "Goed tempo", "noot": "Achteraf warme chocomelk."},
+  {"datum": "2027-01-03", "titel": "Nieuwjaarsstap", "plaats": "Tienen", "km": "7–11", "tempo": "Goed tempo"},
+  {"datum": "2027-01-10", "titel": "Boomgaarden en veldwegen", "plaats": "Glabbeek", "km": "7–11", "tempo": "Goed tempo"},
+  {"datum": "2027-01-17", "titel": "Welkom 2027 wandeling met nieuwjaarsdrink", "plaats": "Tienen", "km": "7–11", "tempo": "Goed tempo"},
+  {"datum": "2027-01-24", "titel": "Bos en beek", "plaats": "Geetbets", "km": "7–11", "tempo": "Goed tempo"},
+  {"datum": "2027-01-31", "titel": "Veldwegenstap", "plaats": "Zoutleeuw", "km": "7–11", "tempo": "Goed tempo"},
+  {"datum": "2027-02-07", "titel": "Tussen de akkers van Haspengouw", "plaats": "Hannuit", "km": "7–11", "tempo": "Goed tempo"},
+  {"datum": "2027-02-14", "titel": "Stap voor twee", "plaats": "Tienen", "km": "7–11", "tempo": "Goed tempo", "noot": "Breng gerust iemand mee."},
+  {"datum": "2027-02-21", "titel": "Heuvelstap met uitzicht", "plaats": "Hoegaarden", "km": "7–11", "tempo": "Goed tempo"},
+  {"datum": "2027-02-28", "titel": "Begeleiding door Luc en Andrea", "plaats": "Zelem", "km": "7–11", "tempo": "Goed tempo", "noot": "Met drankje achteraf"},
+  {"datum": "2027-03-07", "titel": "Voorjaarsstap door de bloesems", "plaats": "Glabbeek", "km": "7–11", "tempo": "Goed tempo"},
+  {"datum": "2027-03-14", "titel": "Opfrisles nordic walking", "plaats": "", "tempo": "Techniek", "noot": "Opfrisles voor de groep Nordic Power Hageland."},
+]
 
 const OPEN_ACTIVITEITEN = [
-  { datum: "2027-03-22", titel: "Nordic Walking Compleet — les 1", plaats: "Oud-Heverlee", uur: "18.00–19.30 u", noot: "Inschrijven geldt voor de volledige reeks van 4 lessen." },
-  { datum: "2027-03-23", titel: "Nordic Walking Compleet — les 2", plaats: "Oud-Heverlee", uur: "18.00–19.30 u" },
-  { datum: "2027-03-25", titel: "Nordic Walking Compleet — les 3", plaats: "Oud-Heverlee", uur: "18.00–19.30 u" },
-  { datum: "2027-03-26", titel: "Nordic Walking Compleet — les 4", plaats: "Oud-Heverlee", uur: "18.00–19.30 u", noot: "Laatste les met een volledige tocht." },
-];
+]
 
 /* ---------- hieronder niets aanpassen ---------- */
 const MAANDEN = ["januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"];
@@ -56,7 +52,7 @@ function item(a, open){
 function komend(lijst){ const t=vandaag(); return lijst.filter(a=>parse(a.datum)>=t); }
 function renderLijst(el, lijst, open, max){
   let items = komend(lijst); if(max) items = items.slice(0,max);
-  if(!items.length){ el.innerHTML = '<p class="muted">Nieuwe data volgen binnenkort.</p>'; return; }
+  if(!items.length){ el.innerHTML = open ? '<p><a href="https://www.hero.be/pages/nordic-power" target="_blank" rel="noopener">Lessenreeksen en data vind je op hero.be →</a></p>' : '<p class="muted">Nieuwe data volgen binnenkort.</p>'; return; }
   if(max){ el.innerHTML = '<ul class="cal">'+items.map(a=>item(a,open)).join("")+'</ul>'; return; }
   let html="", m=-1;
   items.forEach(a=>{ const d=parse(a.datum); const k=d.getFullYear()*12+d.getMonth();
