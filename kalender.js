@@ -7,7 +7,7 @@
    Kolom "tonen op": "Kalender en leden" of "Leden" (alleen ledenpagina).
    Lukt het laden niet, dan toont de site de lijst hieronder.
    ========================================================== */
-const SHEET_CSV = ""; /* link "Publiceren op internet" (CSV) */
+const SHEET_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQMZZq4kd8ess3HsUpCdJowY1Of9BFYwoXkXxhH_EwZGVF7xoq3r0Iei1oS5_5p4egRVqm0hhS-o-kT/pub?gid=1027699447&single=true&output=csv"; /* link "Publiceren op internet" (CSV) */
 
 const ZONDAGSTAPPEN = [
   {"datum": "2026-12-20", "titel": "Winterstap door de vallei", "plaats": "Landen", "km": "7–11", "tempo": "Goed tempo", "uur": "10.00–11.30 u"},
@@ -15,9 +15,9 @@ const ZONDAGSTAPPEN = [
   {"datum": "2027-01-17", "titel": "Welkom 2027: nieuwjaarswandeling met drink", "plaats": "Tienen", "km": "7–11", "tempo": "Goed tempo", "uur": "10.00–11.30 u", "alleenLeden": true},
   {"datum": "2027-02-07", "titel": "Tussen de akkers van Haspengouw", "plaats": "Hannuit", "km": "7–11", "tempo": "Goed tempo", "uur": "10.00–11.30 u"},
   {"datum": "2027-02-14", "titel": "Stap voor twee", "plaats": "Tienen", "km": "7–11", "tempo": "Goed tempo", "uur": "10.00–11.30 u", "noot": "Breng gerust iemand mee."},
-  {"datum": "2027-02-28", "titel": "Stappen in Zelem met Luc en Andrea", "plaats": "Halen (Zelem)", "km": "7–11", "tempo": "Goed tempo", "uur": "10.00–11.30 u", "noot": "Achteraf een drankje.", "alleenLeden": true},
-  {"datum": "2027-03-14", "titel": "Opfrisles Nordic Walking (ALFA-techniek)", "plaats": "nog te bepalen", "tempo": "Rustig, techniek", "uur": "10.00–11.30 u", "ledennoot": "€5 per persoon, ter plaatse te betalen", "alleenLeden": true},
-  {"datum": "2027-12-05", "titel": "YNWA-maandwalking in Jodoigne", "plaats": "Geldenaken (Jodoigne)", "km": "8 - 10 - 15", "tempo": "Goed tempo", "uur": "9.30 u"},
+  {"datum": "2027-02-28", "titel": "Stappen in Zelem met Luc en Andrea", "plaats": "Halen (Zelem)", "km": "7–11", "tempo": "Goed tempo", "uur": "10.00–11.30 u", "noot": "Achteraf een drankje.", "alleenLeden": true, "begeleiding": "Luc en Andrea"},
+  {"datum": "2027-03-14", "titel": "Opfrisles Nordic Walking (ALFA-techniek)", "plaats": "nog te bepalen", "tempo": "Rustig, techniek", "uur": "10.00–11.30 u", "ledennoot": "€5 per persoon, ter plaatse te betalen", "alleenLeden": true, "begeleiding": "Tomasz"},
+  {"datum": "2027-12-05", "titel": "YNWA-maandwalking in Jodoigne", "plaats": "Geldenaken (Jodoigne)", "km": "8 - 10 - 15", "tempo": "Goed tempo", "uur": "9.30 u", "begeleiding": "Nordic Power Hageland"},
 ]
 
 const OPEN_ACTIVITEITEN = [
@@ -33,7 +33,7 @@ function esc(s){ return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",
 function item(a, open, leden){
   const d=parse(a.datum);
   const uur = a.uur || "10.00–11.30 u";
-  const pills = [a.km ? a.km+" km" : null, a.tempo, open ? "Open voor iedereen" : (leden && a.alleenLeden ? "Alleen leden" : "Leden")].filter(Boolean)
+  const pills = [a.km && !/^\s*[–-]\s*$/.test(a.km) ? a.km+" km" : null, a.tempo, open ? "Open voor iedereen" : (leden && a.alleenLeden ? "Alleen leden" : "Leden")].filter(Boolean)
     .map(p=>`<span class="pill">${esc(p)}</span>`).join("");
   const doel = leden && a.adres ? a.adres : a.plaats;
   const maps = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(doel||"");
