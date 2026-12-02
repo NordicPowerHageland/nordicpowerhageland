@@ -50,7 +50,7 @@ function wie(a){
   const o=(a.organisator||"").trim(), b=(a.begeleiding||"").trim();
   if(!o && !b) return "";
   if(o && b && o.toLowerCase()===b.toLowerCase()) return `<div class="meta"><b>Organisatie en begeleiding:</b> ${esc(o)}</div>`;
-  return `<div class="meta">${[o ? "<b>Organisator:</b> "+esc(o) : "", b ? "<b>Begeleiding:</b> "+esc(b) : ""].filter(Boolean).join(" · ")}</div>`;
+  return (o ? `<div class="meta"><b>Organisator:</b> ${esc(o)}</div>` : "") + (b ? `<div class="meta"><b>Begeleiding:</b> ${esc(b)}</div>` : "");
 }
 function renderLeden(el){
   const items = komend(ZONDAGSTAPPEN);
