@@ -19,6 +19,12 @@ const ZONDAGSTAPPEN = [
   {"datum": "2027-03-14", "titel": "Opfrisles Nordic Walking (ALFA-techniek)", "plaats": "nog te bepalen", "tempo": "Rustig, techniek", "uur": "10.00–11.30 u", "ledennoot": "€5 per persoon, ter plaatse te betalen", "alleenLeden": true},
   {"datum": "2027-12-05", "titel": "YNWA-maandwalking in Jodoigne", "plaats": "Geldenaken (Jodoigne)", "km": "8 - 10 - 15", "tempo": "Goed tempo", "uur": "9.30 u"},
 ]
+
+const OPEN_ACTIVITEITEN = [
+]
+
+/* ---------- hieronder niets aanpassen ---------- */
+const MAANDEN = ["januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"];
 const KORT = ["jan","feb","mrt","apr","mei","jun","jul","aug","sep","okt","nov","dec"];
 function vandaag(){ const d=new Date(); d.setHours(0,0,0,0); return d; }
 function parse(s){ const [y,m,d]=s.split("-").map(Number); return new Date(y,m-1,d); }
