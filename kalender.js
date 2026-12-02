@@ -4,6 +4,7 @@
    "Kalender Nordic Power Hageland (website)".
    Openbare kalender: gemeente, titel, km, tempo, uur, opmerking.
    Enkel ledenpagina: vertrekplaats en "opmerking leden".
+   Kolom "tonen op": "Kalender en ledenpagina" of "Alleen ledenpagina".
    Lukt het laden niet, dan toont de site de lijst hieronder.
    ========================================================== */
 const SHEET_CSV = ""; /* link "Publiceren op internet" (CSV) */
@@ -52,7 +53,7 @@ function item(a, open){
 }
 function komend(lijst){ const t=vandaag(); return lijst.filter(a=>parse(a.datum)>=t); }
 function renderLijst(el, lijst, open, max){
-  let items = komend(lijst); if(max) items = items.slice(0,max);
+  let items = komend(lijst).filter(a=>!a.alleenLeden); if(max) items = items.slice(0,max);
   if(!items.length){ el.innerHTML = open ? '<p><a href="https://www.hero.be/pages/nordic-power" target="_blank" rel="noopener">Lessenreeksen en data vind je op hero.be →</a></p>' : '<p class="muted">Nieuwe data volgen binnenkort.</p>'; return; }
   if(max){ el.innerHTML = '<ul class="cal">'+items.map(a=>item(a,open)).join("")+'</ul>'; return; }
   let html="", m=-1;
@@ -89,7 +90,7 @@ async function laadSheet(){
     rows.forEach(r=>{
       const g=n=>{const i=col(n);return i<0?"":(r[i]||"").trim();};
       const datum=normDatum(g("datum")); if(!datum||!g("titel")) return;
-      const a={datum,titel:g("titel"),plaats:g("gemeente"),adres:g("vertrekplaats"),km:g("km"),tempo:g("tempo"),uur:g("uur"),noot:g("opmerking"),ledennoot:g("opmerking leden")};
+      const a={datum,titel:g("titel"),plaats:g("gemeente"),adres:g("vertrekplaats"),km:g("km"),tempo:g("tempo"),uur:g("uur"),noot:g("opmerking"),ledennoot:g("opmerking leden"),alleenLeden:/^alleen/i.test(g("tonen op"))};
       (g("soort").toLowerCase().startsWith("open")?o:z).push(a);
     });
     const sorteer=l=>l.sort((a,b)=>a.datum.localeCompare(b.datum));
@@ -103,7 +104,7 @@ function toonAlles(){
   const z=document.getElementById("kal-zondag"); if(z) renderLijst(z, ZONDAGSTAPPEN, false, +z.dataset.max||0);
   const o=document.getElementById("kal-open"); if(o) renderLijst(o, OPEN_ACTIVITEITEN, true, +o.dataset.max||0);
   const v=document.getElementById("volgende");
-  if(v){ const n=komend(ZONDAGSTAPPEN)[0];
+  if(v){ const n=komend(ZONDAGSTAPPEN).filter(a=>!a.alleenLeden)[0];
     v.innerHTML = n ? `<b>${parse(n.datum).getDate()} ${MAANDEN[parse(n.datum).getMonth()]}</b> · ${esc(n.titel)}, ${esc(n.plaats)}` : "Nieuwe data volgen binnenkort."; }
 }
 document.addEventListener("DOMContentLoaded",async()=>{ toonAlles(); if(await laadSheet()) toonAlles(); });
