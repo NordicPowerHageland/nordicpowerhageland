@@ -37,7 +37,7 @@ function item(a, open, leden){
     .map(p=>`<span class="pill">${esc(p)}</span>`).join("");
   const doel = leden && a.adres ? a.adres : a.plaats;
   const maps = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(doel||"");
-  const vertrek = leden ? `<div class="meta"><b>Vertrek:</b> ${a.adres ? esc(a.adres) : "startplaats volgt"}</div>` + wie(a) + (a.ledennoot ? `<div class="meta"><i>${esc(a.ledennoot)}</i></div>` : "") : wie(a);
+  const vertrek = leden ? `<div class="meta"><b>Vertrek:</b> ${a.adres ? esc(a.adres) : "startplaats volgt"}</div>` + wie(a) + (a.ledennoot ? `<div class="meta"><i>${esc(a.ledennoot)}</i></div>` : "") : `<div class="meta"><b>Vertrek:</b> zie ledenpagina</div>` + wie(a);
   return `<li>
     <div class="d"><span class="wd">${DAG_KORT[d.getDay()]}</span><b>${d.getDate()}</b><span>${KORT[d.getMonth()]}</span></div>
     <div><h3>${esc(a.titel)}</h3>
@@ -48,9 +48,8 @@ function item(a, open, leden){
 }
 function wie(a){
   const o=(a.organisator||"").trim(), b=(a.begeleiding||"").trim();
-  if(!o && !b) return "";
   if(o && b && o.toLowerCase()===b.toLowerCase()) return `<div class="meta"><b>Organisatie en begeleiding:</b> ${esc(o)}</div>`;
-  return (o ? `<div class="meta"><b>Organisator:</b> ${esc(o)}</div>` : "") + (b ? `<div class="meta"><b>Begeleiding:</b> ${esc(b)}</div>` : "");
+  return `<div class="meta"><b>Organisator:</b> ${o ? esc(o) : "volgt"}</div><div class="meta"><b>Begeleiding:</b> ${b ? esc(b) : "volgt"}</div>`;
 }
 function renderLeden(el){
   const items = komend(ZONDAGSTAPPEN);
