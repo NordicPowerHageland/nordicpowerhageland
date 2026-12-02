@@ -1,8 +1,9 @@
 /* ==========================================================
    KALENDER
    De kalender wordt automatisch geladen uit de Google Sheet
-   "Kalender Nordic Power Hageland (website)". Pas daar de data,
-   gemeente of vertrekplaats aan; de website volgt vanzelf.
+   "Kalender Nordic Power Hageland (website)".
+   Openbare kalender: gemeente, titel, km, tempo, uur, opmerking.
+   Enkel ledenpagina: vertrekplaats en "opmerking leden".
    Lukt het laden niet, dan toont de site de lijst hieronder.
    ========================================================== */
 const SHEET_CSV = ""; /* link "Publiceren op internet" (CSV) */
@@ -40,13 +41,13 @@ function item(a, open){
   const uur = a.uur || "10.00–11.30 u";
   const pills = [a.km ? a.km+" km" : null, a.tempo, open ? "Open voor iedereen" : "Leden"].filter(Boolean)
     .map(p=>`<span class="pill">${esc(p)}</span>`).join("");
-  const maps = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(a.adres || a.plaats);
+  const maps = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(a.plaats);
   return `<li>
     <div class="d"><b>${d.getDate()}</b><span>${KORT[d.getMonth()]}</span></div>
     <div><h3>${esc(a.titel)}</h3>
-      <div class="meta">${esc(a.plaats||"Plaats volgt")}${a.adres ? " · <b>Vertrek:</b> "+esc(a.adres) : ""} · ${uur}${a.noot ? " · "+esc(a.noot) : ""}</div>
+      <div class="meta">${esc(a.plaats||"Plaats volgt")} · ${uur}${a.noot ? " · "+esc(a.noot) : ""}</div>
       <div style="margin-top:8px">${pills}</div></div>
-    ${(a.adres||a.plaats) ? `<div class="r"><a class="btn ghost small" href="${maps}" target="_blank" rel="noopener">Route</a></div>` : ""}
+    ${a.plaats ? `<div class="r"><a class="btn ghost small" href="${maps}" target="_blank" rel="noopener">Route</a></div>` : ""}
   </li>`;
 }
 function komend(lijst){ const t=vandaag(); return lijst.filter(a=>parse(a.datum)>=t); }
@@ -88,7 +89,7 @@ async function laadSheet(){
     rows.forEach(r=>{
       const g=n=>{const i=col(n);return i<0?"":(r[i]||"").trim();};
       const datum=normDatum(g("datum")); if(!datum||!g("titel")) return;
-      const a={datum,titel:g("titel"),plaats:g("gemeente"),adres:g("vertrekplaats"),km:g("km"),tempo:g("tempo"),uur:g("uur"),noot:g("opmerking")};
+      const a={datum,titel:g("titel"),plaats:g("gemeente"),adres:g("vertrekplaats"),km:g("km"),tempo:g("tempo"),uur:g("uur"),noot:g("opmerking"),ledennoot:g("opmerking leden")};
       (g("soort").toLowerCase().startsWith("open")?o:z).push(a);
     });
     const sorteer=l=>l.sort((a,b)=>a.datum.localeCompare(b.datum));
