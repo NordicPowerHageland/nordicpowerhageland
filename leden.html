@@ -3,76 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Leden — Nordic Power Hageland</title>
-<meta name="description" content="Afgeschermde pagina voor leden van Nordic Power Hageland.">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#1E3A2B">
+<title>Nordic Power Hageland — binnenkort online</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#1E3A2B">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<style>
+.wacht{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 24px;text-align:center}
+.wacht .box{max-width:620px}
+.wacht img.logo{height:90px;width:auto;margin:0 auto 36px;mix-blend-mode:multiply}
+.wacht img.foto{width:100%;aspect-ratio:16/9;object-fit:cover;margin:32px 0}
+</style>
 </head>
 <body>
-<a class="skip" href="#inhoud">Naar de inhoud</a>
-<header class="site-header"><div class="wrap">
-  <a class="brand" href="index.html" aria-label="Nordic Power Hageland — home"><img src="logo.jpg" alt="Nordic Power Hageland"></a>
-  <nav class="nav" id="nav"><a href="index.html">Home</a><a href="nordic-walking.html">Nordic walking</a><a href="lessen.html">Lessenaanbod</a><a href="club.html">NP Hageland</a><a href="lid-worden.html">Lid worden</a><a href="kalender.html">Kalender</a><a href="blog.html">Blog</a><a href="leden.html" aria-current=page>Leden</a></nav>
-  <button class="menu-btn" aria-label="Menu" aria-controls="nav" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
-</div></header>
-<main id="inhoud">
-
-<section class="hero"><div class="wrap">
-  <p class="eyebrow">Leden</p><h1>Alleen voor <em>leden</em>.</h1>
-  <div id="slot"><p class="lead">Startplaatsen, afspraken en nieuws van de club. Vul het clubwachtwoord in.</p>
-  <form class="lock" id="lock" autocomplete="off"><label for="ww"><b>Clubwachtwoord</b></label>
-    <div class="wwveld"><input id="ww" type="password" placeholder="Wachtwoord" required autocapitalize="off" autocorrect="off" spellcheck="false">
-      <button type="button" class="oog" id="oog" aria-label="Wachtwoord tonen" title="Wachtwoord tonen"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="streep" d="M4 4l16 16" style="display:none"/></svg></button></div>
-    <div class="err" id="err"></div><button class="btn" type="submit">Ontgrendel →</button>
-    <p class="muted" style="font-size:14px;margin-bottom:0">Na het invullen blijft de pagina 12 uur open op dit toestel. Geen wachtwoord? Mail naar <a href="mailto:info@nordicpowerhageland.be">info@nordicpowerhageland.be</a>.</p></form></div>
-  <div id="ledeninhoud" hidden></div>
-</div></section>
-<script>
-const DATA={"s": "F8xxPi8WVKE2JVf9345V2g==", "i": "Boc8Nw3Djb+6V1Yi", "c": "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"};
-const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-async function ontsleutel(ww){
-  const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(ww),"PBKDF2",false,["deriveKey"]);
-  const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(DATA.s),iterations:200000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
-  const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(DATA.i)},key,b64(DATA.c));
-  return new TextDecoder().decode(pt);
-}
-function toon(html){document.getElementById("slot").hidden=true;const el=document.getElementById("ledeninhoud");el.innerHTML=html;el.hidden=false;toonLedenKal();}
-const DAGEN=["zondag","maandag","dinsdag","woensdag","donderdag","vrijdag","zaterdag"];
-async function toonLedenKal(){
-  const k=document.getElementById("leden-kal"); if(!k) return; if(typeof ZONDAGSTAPPEN==="undefined"){window.addEventListener("load",toonLedenKal,{once:true});return;}
-  try{ if(typeof laadSheet==="function") await laadSheet(); }catch(e){}
-  renderLeden(k);
-}
-async function probeer(ww,bewaar){
-  try{const h=await ontsleutel(ww);toon(h);if(bewaar){try{localStorage.setItem("np_ww",JSON.stringify({w:ww,t:Date.now()}));}catch(e){}}return true;}
-  catch(e){return false;}
-}
-document.getElementById("oog").addEventListener("click",()=>{const i=document.getElementById("ww"),b=document.getElementById("oog"),zie=i.type==="password";
-  i.type=zie?"text":"password";b.querySelector(".streep").style.display=zie?"":"none";
-  const t=zie?"Wachtwoord verbergen":"Wachtwoord tonen";b.title=t;b.setAttribute("aria-label",t);i.focus();});
-document.getElementById("lock").addEventListener("submit",async e=>{e.preventDefault();
-  const ok=await probeer(document.getElementById("ww").value,true);
-  if(!ok)document.getElementById("err").textContent="Dat wachtwoord klopt niet.";});
-try{const s=JSON.parse(localStorage.getItem("np_ww")||"null");
-  if(s&&Date.now()-s.t<12*3600*1000)probeer(s.w,false);else localStorage.removeItem("np_ww");}catch(e){}
-</script>
-
-</main>
-<footer class="site-footer"><div class="wrap">
-  <div class="cols">
-    <div><a class="foot-logo" href="index.html"><img src="logo.jpg" alt="Nordic Power Hageland"></a>
-      <p>Een nordic walkingclub voor stappers uit het Hageland en Waals Haspengouw. Elke zondag buiten, met twee stokken en een vast ritme.</p></div>
-    <div><h4>Navigatie</h4><ul><li><a href="index.html">Home</a></li><li><a href="nordic-walking.html">Nordic walking</a></li><li><a href="lessen.html">Lessenaanbod</a></li><li><a href="club.html">NP Hageland</a></li><li><a href="lid-worden.html">Lid worden</a></li><li><a href="kalender.html">Kalender</a></li><li><a href="blog.html">Blog</a></li><li><a href="leden.html">Leden</a></li></ul></div>
-    <div><h4>Praktisch</h4><ul><li>Zondag 10.00–11.30 u</li><li>Wisselende startplaatsen</li><li>Zondagactiviteiten voor leden</li><li>Lidgeld 2027: €27 per jaar</li><li>Lessen: <a href="https://www.hero.be/pages/nordic-power" target="_blank" rel="noopener">hero.be</a></li><li>Aangesloten bij <a href="https://www.ynwa.be" target="_blank" rel="noopener">YNWA vzw</a></li></ul></div>
-    <div><h4>Contact</h4><ul><li><a href="mailto:info@nordicpowerhageland.be">info@nordicpowerhageland.be</a></li></ul><p><a class="btn small" href="lid-worden.html">Word lid →</a></p></div>
-  </div>
-  <div class="bottom"><span>© 2026 Nordic Power Hageland</span><span>Met de steun van <a href="https://www.hero.be" target="_blank" rel="noopener">Hero Outdoor Tienen</a></span></div>
-</div></footer>
-<script src="kalender.js"></script>
+<main class="wacht"><div class="box">
+  <img class="logo" src="/logo.jpg" alt="Nordic Power Hageland">
+  <p class="eyebrow" style="justify-content:center">Binnenkort online</p>
+  <h1><span style="display:block;font-size:0.6em;margin-bottom:10px">Nordic Power Hageland</span>Onze nieuwe website is <em>bijna klaar</em>.</h1>
+  <p class="lead" style="margin:0 auto">Nordic Power Hageland: elke zondag Nordic Walking in het Hageland en Waals Haspengouw. Nog even geduld: binnenkort vind je hier alles over onze activiteiten.</p>
+  <img class="foto" src="/groep-sneeuw.jpg" alt="Leden van Nordic Power Hageland met stokken op een besneeuwd veld">
+  <p>Vragen? Mail naar <a href="mailto:info@nordicpowerhageland.be">info@nordicpowerhageland.be</a></p>
+  <p class="muted" style="font-size:14px">Aangesloten bij YNWA vzw · Met steun van <a href="https://www.hero.be" target="_blank" rel="noopener">Hero</a></p>
+</div></main>
 </body>
 </html>
