@@ -18,7 +18,7 @@ const ZONDAGSTAPPEN = [
   {"datum": "2027-02-14", "titel": "Stap voor twee", "plaats": "Tienen", "km": "7–11", "tempo": "Goed tempo", "uur": "10.00–11.30 u", "noot": "Breng gerust iemand mee.", "alleenLeden": true},
   {"datum": "2027-02-28", "titel": "Stappen in Zelem met Luc en Andrea", "plaats": "Halen (Zelem)", "km": "7–11", "tempo": "Goed tempo", "uur": "10.00–11.30 u", "noot": "Achteraf een drankje.", "begeleiding": "Luc en Andrea", "organisator": "Luc en Andrea", "alleenLeden": true},
   {"datum": "2027-03-14", "titel": "Opfrisles Nordic Walking (ALFA-techniek)", "plaats": "nog te bepalen", "km": "–", "tempo": "Rustig, techniek", "uur": "10.00–11.30 u", "ledennoot": "€5 per persoon, ter plaatse te betalen", "begeleiding": "Tomasz", "organisator": "Tomasz", "alleenLeden": true},
-  {"datum": "2027-04-11", "titel": "Jodoigne: veldwegen ten zuiden van de stad", "plaats": "Geldenaken (Jodoigne)", "adres": "Parking Pré-Pastur, centrum Jodoigne", "km": "8,6", "tempo": "Goed tempo", "uur": "10.00 u", "noot": "Weinig asfalt, vooral veld- en graswegen.", "begeleiding": "Tomasz", "alleenLeden": true},
+  {"datum": "2027-04-11", "titel": "Jodoigne: veldwegen ten zuiden van de stad", "plaats": "Geldenaken (Jodoigne)", "adres": "Parking Pré-Pastur, centrum Jodoigne", "km": "8,6", "tempo": "Goed tempo", "uur": "10.00 u", "noot": "Weinig asfalt, vooral veld- en graswegen.", "begeleiding": "Tomasz"},
   {"datum": "2027-12-05", "titel": "YNWA-maandwalking in Jodoigne", "plaats": "Geldenaken (Jodoigne)", "km": "8 - 10 - 15", "tempo": "Goed tempo", "uur": "9.30 u", "begeleiding": "Sonia, Tomasz..", "organisator": "Nordic Power Hageland"},
 ]
 
