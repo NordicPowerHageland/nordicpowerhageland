@@ -169,3 +169,7 @@ a.card.blok .meer{margin-top:auto;padding-top:12px;color:var(--rust);font-weight
 .agenda-keuze a{border-bottom:0}
 .agenda-keuze a:hover,.agenda-keuze button:hover{background:var(--bg)}
 button.btn.ghost{cursor:pointer;font-family:inherit}
+
+.cards.lessen .card{display:flex;flex-direction:column}
+.cards.lessen .leslink{margin-top:auto;padding-top:16px;font-weight:600;font-size:14px;color:var(--accent,#8a4b2a);text-decoration:none}
+.cards.lessen .leslink:hover{text-decoration:underline}
