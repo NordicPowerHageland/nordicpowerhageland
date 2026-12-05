@@ -78,6 +78,8 @@ function agendaIcs(a){
     "UID:"+a.datum+"-"+encodeURIComponent(a.titel).slice(0,40)+"@nordicpowerhageland.be","DTSTAMP:"+utc(new Date()),
     "DTSTART:"+utc(s),"DTEND:"+utc(e),"SUMMARY:"+x("Nordic walking: "+a.titel),"LOCATION:"+x(a.adres||a.plaats||""),
     "DESCRIPTION:"+x(agendaInfo(a)),"BEGIN:VALARM","TRIGGER:-PT2H","ACTION:DISPLAY","DESCRIPTION:Nordic walking","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  if(ios){ location.href="data:text/calendar;charset=utf-8,"+encodeURIComponent(ics); return; }
   const url=URL.createObjectURL(new Blob([ics],{type:"text/calendar;charset=utf-8"}));
   const l=document.createElement("a"); l.href=url; l.download="nordic-walking-"+a.datum+".ics"; document.body.appendChild(l); l.click(); l.remove();
   setTimeout(()=>URL.revokeObjectURL(url),4000);
@@ -87,7 +89,7 @@ document.addEventListener("click",ev=>{
   const a=AGENDA[+k.dataset.agenda]; if(!a) return;
   document.querySelectorAll(".agenda-keuze").forEach(x=>x.remove());
   const m=document.createElement("div"); m.className="agenda-keuze";
-  m.innerHTML='<a href="'+agendaGoogle(a)+'" target="_blank" rel="noopener">Google Agenda</a><button type="button" data-ics>Apple / Outlook (.ics)</button>';
+  m.innerHTML='<button type="button" data-ics>iPhone / Apple / Outlook</button><a href="'+agendaGoogle(a)+'" target="_blank" rel="noopener">Google Agenda</a>';
   m.querySelector("[data-ics]").addEventListener("click",()=>{agendaIcs(a);m.remove();});
   m.querySelector("a").addEventListener("click",()=>setTimeout(()=>m.remove(),100));
   k.after(m);
