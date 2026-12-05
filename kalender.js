@@ -45,7 +45,7 @@ function item(a, open, leden){
     <div><h3>${esc(a.titel)}</h3>
       <div class="meta">${esc(a.plaats||"Plaats volgt")} · ${uur}${a.noot ? " · "+esc(a.noot) : ""}</div>${vertrek}
       <div style="margin-top:8px">${pills}</div></div>
-    ${doel && doel!=="nog te bepalen" ? `<div class="r"><a class="btn ghost small" href="${maps}" target="_blank" rel="noopener">Route</a></div>` : ""}
+    ${leden && doel && doel!=="nog te bepalen" ? `<div class="r"><a class="btn ghost small" href="${maps}" target="_blank" rel="noopener">Route</a></div>` : ""}
   </li>`;
 }
 function wie(a){
