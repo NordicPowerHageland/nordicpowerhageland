@@ -12,14 +12,14 @@ const SHEET_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQMZZq4kd8ess
 const ZONDAGSTAPPEN = [
   {"datum": "2026-12-20", "titel": "Winterstap door de vallei", "plaats": "Landen", "km": "7–11", "tempo": "Goed tempo", "uur": "10.00–11.30 u"},
   {"datum": "2026-12-27", "titel": "Laatste stap van het jaar", "plaats": "Linter", "km": "7–11", "tempo": "Goed tempo", "uur": "10.00–11.30 u", "noot": "Achteraf warme chocomelk."},
-  {"datum": "2027-01-10", "titel": "Opvelp: Berkenhof en natuurgebied Hazeberg", "plaats": "Bierbeek (Opvelp)", "adres": "Parking Velpestraat, Opvelp", "km": "8,2", "tempo": "Goed tempo", "uur": "10.00 u stipt", "noot": "Vooral natuurpaden: stevige schoenen aanbevolen (kan modderig zijn).", "begeleiding": "Tomasz", "alleenLeden": true},
+  {"datum": "2027-01-10", "titel": "Opvelp: Berkenhof en natuurgebied Hazeberg", "plaats": "Bierbeek (Opvelp)", "adres": "Parking Velpestraat, Opvelp", "km": "8,2", "tempo": "Goed tempo", "uur": "10.00 u stipt", "noot": "Vooral natuurpaden: stevige schoenen aanbevolen (kan modderig zijn).", "begeleiding": "Tomasz", "organisator": "Tomasz"},
   {"datum": "2027-01-17", "titel": "Welkom 2027: nieuwjaarswandeling met drink", "plaats": "Tienen", "km": "7–11", "tempo": "Goed tempo", "uur": "10.00–11.30 u", "alleenLeden": true},
   {"datum": "2027-02-07", "titel": "Tussen de akkers van Haspengouw", "plaats": "Hannuit", "km": "7–11", "tempo": "Goed tempo", "uur": "10.00–11.30 u"},
-  {"datum": "2027-02-14", "titel": "Stap voor twee", "plaats": "Tienen", "km": "7–11", "tempo": "Goed tempo", "uur": "10.00–11.30 u", "noot": "Breng gerust iemand mee.", "alleenLeden": true},
   {"datum": "2027-02-28", "titel": "Stappen in Zelem met Luc en Andrea", "plaats": "Halen (Zelem)", "km": "7–11", "tempo": "Goed tempo", "uur": "10.00–11.30 u", "noot": "Achteraf een drankje.", "begeleiding": "Luc en Andrea", "organisator": "Luc en Andrea", "alleenLeden": true},
   {"datum": "2027-03-14", "titel": "Opfrisles Nordic Walking (ALFA-techniek)", "plaats": "nog te bepalen", "km": "–", "tempo": "Rustig, techniek", "uur": "10.00–11.30 u", "ledennoot": "€5 per persoon, ter plaatse te betalen", "begeleiding": "Tomasz", "organisator": "Tomasz", "alleenLeden": true},
-  {"datum": "2027-04-11", "titel": "Jodoigne: veldwegen ten zuiden van de stad", "plaats": "Geldenaken (Jodoigne)", "adres": "Parking Pré-Pastur, centrum Jodoigne", "km": "8,6", "tempo": "Goed tempo", "uur": "10.00 u", "noot": "Weinig asfalt, vooral veld- en graswegen.", "begeleiding": "Tomasz"},
-  {"datum": "2027-12-05", "titel": "YNWA-maandwalking in Jodoigne", "plaats": "Geldenaken (Jodoigne)", "km": "8 - 10 - 15", "tempo": "Goed tempo", "uur": "9.30 u", "begeleiding": "Sonia, Tomasz..", "organisator": "Nordic Power Hageland"},
+  {"datum": "2027-04-11", "titel": "Jodoigne: veldwegen ten zuiden van de stad", "plaats": "Geldenaken (Jodoigne)", "adres": "Parking Pré-Pastur, centrum Jodoigne", "km": "8,6", "tempo": "Goed tempo", "uur": "10.00 u", "noot": "Weinig asfalt, vooral veld- en graswegen.", "begeleiding": "Tomasz", "organisator": "Tomasz"},
+  {"datum": "2027-05-14", "titel": "Stap voor twee", "plaats": "Tienen", "km": "7–11", "tempo": "Goed tempo", "uur": "10.00–11.30 u", "noot": "Breng gerust iemand mee.", "begeleiding": "Tomasz", "organisator": "Sonia - Tomasz", "alleenLeden": true},
+  {"datum": "2027-12-05", "titel": "YNWA-maandwalking in Jodoigne", "plaats": "Geldenaken (Jodoigne)", "km": "8 - 10 - 15", "tempo": "Goed tempo", "uur": "9.30 u", "begeleiding": "Sonia, Tomasz", "organisator": "Nordic Power Hageland"},
 ]
 
 const OPEN_ACTIVITEITEN = [
