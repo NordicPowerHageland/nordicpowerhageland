@@ -10,16 +10,33 @@
 const SHEET_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQMZZq4kd8ess3HsUpCdJowY1Of9BFYwoXkXxhH_EwZGVF7xoq3r0Iei1oS5_5p4egRVqm0hhS-o-kT/pub?gid=1027699447&single=true&output=csv"; /* link "Publiceren op internet" (CSV) */
 
 const ZONDAGSTAPPEN = [
-  {"datum": "2026-12-20", "titel": "Winterstap door de vallei", "plaats": "Landen", "km": "7–11", "tempo": "Goed tempo", "uur": "10.00–11.30 u"},
-  {"datum": "2026-12-27", "titel": "Laatste stap van het jaar", "plaats": "Linter", "km": "7–11", "tempo": "Goed tempo", "uur": "10.00–11.30 u", "noot": "Achteraf warme chocomelk."},
+  {"datum": "2026-12-06", "titel": "Kleine Heidewandeling", "plaats": "Boutersem Kasteeldomein Kwabeek", "adres": "Parking achterzijde kasteel via Redingenstraat/Dreefstraat", "km": "8.41", "tempo": "Goed tempo", "uur": "10:00 u", "begeleiding": "Veerle, Bruno", "organisator": "Veerle"},
+  {"datum": "2026-12-13", "titel": "Zondagse nordic walk", "km": "7-11", "tempo": "Goed tempo", "uur": "10:00 u", "organisator": "Sonia"},
+  {"datum": "2026-12-20", "titel": "Zondagse nordic walk", "km": "7-11", "tempo": "Goed tempo", "uur": "10:00 u", "organisator": "Sonia"},
+  {"datum": "2026-12-27", "titel": "Laatste walk van het jaar", "km": "7–11", "tempo": "Goed tempo", "uur": "10.00–11.30 u", "noot": "Achteraf warme chocomelk.", "begeleiding": "Veerle"},
+  {"datum": "2027-01-03", "titel": "Eerst wandeling van het nieuwe jaar", "km": "7-11", "tempo": "Goed tempo", "uur": "10:00 u", "begeleiding": "Veerle", "organisator": "Veerle"},
   {"datum": "2027-01-10", "titel": "Opvelp: Berkenhof en natuurgebied Hazeberg", "plaats": "Bierbeek (Opvelp)", "adres": "Parking Velpestraat, Opvelp", "km": "8,2", "tempo": "Goed tempo", "uur": "10.00 u stipt", "noot": "Vooral natuurpaden: stevige schoenen aanbevolen (kan modderig zijn).", "begeleiding": "Tomasz", "organisator": "Tomasz"},
-  {"datum": "2027-01-17", "titel": "Welkom 2027: nieuwjaarswandeling met drink", "plaats": "Tienen", "km": "7–11", "tempo": "Goed tempo", "uur": "10.00–11.30 u", "alleenLeden": true},
-  {"datum": "2027-02-07", "titel": "Tussen de akkers van Haspengouw", "plaats": "Hannuit", "km": "7–11", "tempo": "Goed tempo", "uur": "10.00–11.30 u"},
-  {"datum": "2027-02-28", "titel": "Stappen in Zelem met Luc en Andrea", "plaats": "Halen (Zelem)", "km": "7–11", "tempo": "Goed tempo", "uur": "10.00–11.30 u", "noot": "Achteraf een drankje.", "begeleiding": "Luc en Andrea", "organisator": "Luc en Andrea", "alleenLeden": true},
+  {"datum": "2027-01-17", "titel": "Welkom 2027: nieuwjaarswandeling met drink", "km": "7–11", "tempo": "Goed tempo", "uur": "10.00–11.30 u", "begeleiding": "Sonia", "organisator": "Sonia - Tomasz"},
+  {"datum": "2027-01-30", "titel": "Zeewandeling Blankenberge en Uitkerkse polder", "plaats": "Blankenberge", "uur": "10.00 u", "organisator": "YNWA", "alleenLeden": true},
+  {"datum": "2027-01-31", "titel": "Zondagse nordic walk", "km": "7-11", "tempo": "Goed tempo", "uur": "10:00 u", "organisator": "Sonia"},
+  {"datum": "2027-02-07", "titel": "Zondagse nordic walk", "km": "7-11", "tempo": "Goed tempo", "uur": "10:00 u", "organisator": "Sonia"},
+  {"datum": "2027-02-14", "titel": "Zondagse nordic walk", "km": "7-11", "tempo": "Goed tempo", "uur": "10:00 u", "organisator": "Sonia"},
+  {"datum": "2027-02-21", "titel": "Zondagse nordic walk", "km": "7-11", "tempo": "Goed tempo", "uur": "10:00 u", "organisator": "Sonia"},
+  {"datum": "2027-02-28", "titel": "Stappen in Zelem met Luc en Andrea", "plaats": "Halen (Zelem)", "km": "7–11", "tempo": "Goed tempo", "uur": "10.00–11.30 u", "noot": "Achteraf een drankje.", "begeleiding": "Luc en Andrea", "organisator": "Luc - Andrea", "alleenLeden": true},
+  {"datum": "2027-03-07", "titel": "YNWA-maandwandeling", "uur": "13:30 u", "organisator": "YNWA Pajottenland", "alleenLeden": true},
+  {"datum": "2027-03-07", "titel": "Zondagse nordic walk", "km": "7-11", "tempo": "Goed tempo", "uur": "10:00 u", "organisator": "Sonia"},
   {"datum": "2027-03-14", "titel": "Opfrisles Nordic Walking (ALFA-techniek)", "plaats": "nog te bepalen", "km": "–", "tempo": "Rustig, techniek", "uur": "10.00–11.30 u", "ledennoot": "€5 per persoon, ter plaatse te betalen", "begeleiding": "Tomasz", "organisator": "Tomasz", "alleenLeden": true},
+  {"datum": "2027-03-21", "titel": "Zondagse nordic walk", "km": "7-11", "tempo": "Goed tempo", "uur": "10:00 u", "organisator": "Sonia"},
+  {"datum": "2027-03-28", "titel": "Zondagse nordic walk", "km": "7-11", "tempo": "Goed tempo", "uur": "10:00 u", "organisator": "Sonia"},
+  {"datum": "2027-04-04", "titel": "YNWA-maandwandeling", "uur": "09:30 u", "organisator": "YNWA Leuven", "alleenLeden": true},
   {"datum": "2027-04-11", "titel": "Jodoigne: veldwegen ten zuiden van de stad", "plaats": "Geldenaken (Jodoigne)", "adres": "Parking Pré-Pastur, centrum Jodoigne", "km": "8,6", "tempo": "Goed tempo", "uur": "10.00 u", "noot": "Weinig asfalt, vooral veld- en graswegen.", "begeleiding": "Tomasz", "organisator": "Tomasz"},
-  {"datum": "2027-05-14", "titel": "Stap voor twee", "plaats": "Tienen", "km": "7–11", "tempo": "Goed tempo", "uur": "10.00–11.30 u", "noot": "Breng gerust iemand mee.", "begeleiding": "Tomasz", "organisator": "Sonia - Tomasz", "alleenLeden": true},
-  {"datum": "2027-12-05", "titel": "YNWA-maandwalking in Jodoigne", "plaats": "Geldenaken (Jodoigne)", "km": "8 - 10 - 15", "tempo": "Goed tempo", "uur": "9.30 u", "begeleiding": "Sonia, Tomasz", "organisator": "Nordic Power Hageland"},
+  {"datum": "2027-05-02", "titel": "YNWA-dagwandeling", "plaats": "Heusden-Zolder", "uur": "10:00 u", "noot": "Dagwandeling met picknick", "organisator": "YNWA", "alleenLeden": true},
+  {"datum": "2027-06-20", "titel": "Reis van 20 tot 25 juni naar Bach-Oostenrijk", "plaats": "Bach", "organisator": "Willy Vanderstraeten", "alleenLeden": true},
+  {"datum": "2027-07-11", "titel": "YNWA-dagwandeling", "plaats": "Corsendonck", "uur": "10:00 u", "noot": "Dagwandeling gevolgd door gezellig samenzijn", "organisator": "YNWA", "alleenLeden": true},
+  {"datum": "2027-09-10", "titel": "YNWA week-end in Belgisch Picardië", "plaats": "Mont-Saint-Aubert", "uur": "14:00 u", "noot": "Week-end", "organisator": "YNWA", "alleenLeden": true},
+  {"datum": "2027-10-03", "titel": "YNWA maandwandeling", "uur": "09:30 u", "organisator": "YNWA Leuven", "alleenLeden": true},
+  {"datum": "2027-11-07", "titel": "YNWA maandwandeling", "uur": "13:30 u", "organisator": "YNWA Pajottenland", "alleenLeden": true},
+  {"datum": "2027-12-05", "titel": "YNWA maandwandeling", "plaats": "Jodoigne", "km": "8-10-15", "uur": "09:30 u", "organisator": "Nordic Power Hageland"},
 ]
 
 const OPEN_ACTIVITEITEN = [
@@ -141,8 +158,8 @@ async function laadSheet(){
     const z=[],o=[];
     rows.forEach(r=>{
       const g=n=>{const i=col(n);return i<0?"":(r[i]||"").trim();};
-      const datum=normDatum(g("datum")); if(!datum||!g("titel")) return;
-      const a={datum,titel:g("titel"),plaats:g("gemeente"),adres:g("vertrekplaats"),km:g("km"),tempo:g("tempo"),uur:g("uur"),noot:g("opmerking"),ledennoot:g("opmerking leden"),begeleiding:g("begeleiding"),organisator:g("organisator")||g("organisatie"),alleenLeden:/^\s*(alleen\s*)?leden\s*$/i.test(g("tonen op"))};
+      const datum=normDatum(g("datum")); if(!datum) return;
+      const a={datum,titel:g("titel")||"Zondagse nordic walk",plaats:g("gemeente"),adres:g("vertrekplaats"),km:g("km"),tempo:g("tempo"),uur:g("uur"),noot:g("opmerking"),ledennoot:g("opmerking leden"),begeleiding:g("begeleiding"),organisator:g("organisator")||g("organisatie"),alleenLeden:/^\s*(alleen\s*)?leden\s*$/i.test(g("tonen op"))};
       (g("soort").toLowerCase().startsWith("open")?o:z).push(a);
     });
     const sorteer=l=>l.sort((a,b)=>a.datum.localeCompare(b.datum));
@@ -157,6 +174,6 @@ function toonAlles(){
   const o=document.getElementById("kal-open"); if(o) renderLijst(o, OPEN_ACTIVITEITEN, true, +o.dataset.max||0);
   const v=document.getElementById("volgende");
   if(v){ const n=komend(ZONDAGSTAPPEN).filter(a=>!a.alleenLeden)[0];
-    v.innerHTML = n ? `<b>${parse(n.datum).getDate()} ${MAANDEN[parse(n.datum).getMonth()]}</b> · ${esc(n.titel)}, ${esc(n.plaats)}` : "Nieuwe data volgen binnenkort."; }
+    v.innerHTML = n ? `<b>${parse(n.datum).getDate()} ${MAANDEN[parse(n.datum).getMonth()]}</b> · ${esc(n.titel)}${n.plaats ? ", "+esc(n.plaats) : ""}` : "Nieuwe data volgen binnenkort."; }
 }
 document.addEventListener("DOMContentLoaded",async()=>{ toonAlles(); if(await laadSheet()) toonAlles(); });
