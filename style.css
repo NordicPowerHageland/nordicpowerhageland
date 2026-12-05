@@ -163,3 +163,9 @@ a.card.blok .meer{margin-top:auto;padding-top:12px;color:var(--rust);font-weight
 .cards.two{grid-template-columns:repeat(2,1fr);margin-top:16px}
 @media (max-width:800px){.cards.two{grid-template-columns:1fr}}
 .ledenblog .post-card img{height:150px}
+.cal .r{display:flex;flex-direction:column;gap:8px;align-items:stretch;position:relative}
+.agenda-keuze{display:flex;flex-direction:column;border:1px solid var(--line);background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.agenda-keuze a,.agenda-keuze button{font:inherit;font-size:14px;padding:10px 14px;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);cursor:pointer;text-decoration:none}
+.agenda-keuze button{border-bottom:0}
+.agenda-keuze a:hover,.agenda-keuze button:hover{background:var(--bg)}
+button.btn.ghost{cursor:pointer;font-family:inherit}

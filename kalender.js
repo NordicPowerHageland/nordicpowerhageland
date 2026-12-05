@@ -45,13 +45,53 @@ function item(a, open, leden){
     <div><h3>${esc(a.titel)}</h3>
       <div class="meta">${esc(a.plaats||"Plaats volgt")} · ${uur}${a.noot ? " · "+esc(a.noot) : ""}</div>${vertrek}
       <div style="margin-top:8px">${pills}</div></div>
-    ${leden && doel && doel!=="nog te bepalen" ? `<div class="r"><a class="btn ghost small" href="${maps}" target="_blank" rel="noopener">Route</a></div>` : ""}
+    ${leden ? `<div class="r">${doel && doel!=="nog te bepalen" ? `<a class="btn ghost small" href="${maps}" target="_blank" rel="noopener">Route</a>` : ""}<button type="button" class="btn ghost small agenda-knop" data-agenda="${AGENDA.push(a)-1}">In mijn agenda</button></div>` : ""}
   </li>`;
 }
 function wie(a){
   const o=(a.organisator||"").trim(), b=(a.begeleiding||"").trim();
   return `<div class="meta"><b>Organisator:</b> ${o ? esc(o) : "volgt"}</div><div class="meta"><b>Begeleiding:</b> ${b ? esc(b) : "volgt"}</div>`;
 }
+
+/* ---------- "In mijn agenda" (alleen ledenpagina) ---------- */
+const AGENDA=[];
+function agendaTijden(a){
+  const d=parse(a.datum), m=(a.uur||"10.00").match(/(\d{1,2})[.:h](\d{2})(?:\s*[–-]\s*(\d{1,2})[.:h](\d{2}))?/);
+  const s=new Date(d), e=new Date(d);
+  if(m){ s.setHours(+m[1],+m[2],0,0); if(m[3]) e.setHours(+m[3],+m[4],0,0); else e.setTime(s.getTime()+90*60000); }
+  else { s.setHours(10,0,0,0); e.setHours(11,30,0,0); }
+  return [s,e];
+}
+const utc=t=>t.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
+function agendaInfo(a){
+  return [a.noot, a.ledennoot, a.organisator?"Organisator: "+a.organisator:"", a.begeleiding?"Begeleiding: "+a.begeleiding:"",
+    (a.km&&!/^\s*[–-]\s*$/.test(a.km))?a.km+" km":"", "Nordic Power Hageland – https://nordicpowerhageland.be/leden.html"].filter(Boolean).join("\n");
+}
+function agendaGoogle(a){
+  const [s,e]=agendaTijden(a);
+  return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Nordic walking: "+a.titel)+
+    "&dates="+utc(s)+"/"+utc(e)+"&details="+encodeURIComponent(agendaInfo(a))+"&location="+encodeURIComponent(a.adres||a.plaats||"")+"&ctz=Europe/Brussels";
+}
+function agendaIcs(a){
+  const [s,e]=agendaTijden(a), x=t=>String(t||"").replace(/\\/g,"\\\\").replace(/\n/g,"\\n").replace(/([,;])/g,"\\$1");
+  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Nordic Power Hageland//Kalender//NL","BEGIN:VEVENT",
+    "UID:"+a.datum+"-"+encodeURIComponent(a.titel).slice(0,40)+"@nordicpowerhageland.be","DTSTAMP:"+utc(new Date()),
+    "DTSTART:"+utc(s),"DTEND:"+utc(e),"SUMMARY:"+x("Nordic walking: "+a.titel),"LOCATION:"+x(a.adres||a.plaats||""),
+    "DESCRIPTION:"+x(agendaInfo(a)),"BEGIN:VALARM","TRIGGER:-PT2H","ACTION:DISPLAY","DESCRIPTION:Nordic walking","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const url=URL.createObjectURL(new Blob([ics],{type:"text/calendar;charset=utf-8"}));
+  const l=document.createElement("a"); l.href=url; l.download="nordic-walking-"+a.datum+".ics"; document.body.appendChild(l); l.click(); l.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),4000);
+}
+document.addEventListener("click",ev=>{
+  const k=ev.target.closest(".agenda-knop"); if(!k) return;
+  const a=AGENDA[+k.dataset.agenda]; if(!a) return;
+  document.querySelectorAll(".agenda-keuze").forEach(x=>x.remove());
+  const m=document.createElement("div"); m.className="agenda-keuze";
+  m.innerHTML='<a href="'+agendaGoogle(a)+'" target="_blank" rel="noopener">Google Agenda</a><button type="button" data-ics>Apple / Outlook (.ics)</button>';
+  m.querySelector("[data-ics]").addEventListener("click",()=>{agendaIcs(a);m.remove();});
+  m.querySelector("a").addEventListener("click",()=>setTimeout(()=>m.remove(),100));
+  k.after(m);
+});
 function renderLeden(el){
   const items = komend(ZONDAGSTAPPEN);
   if(!items.length){ el.innerHTML = '<p class="muted">Nieuwe data volgen binnenkort.</p>'; return; }
