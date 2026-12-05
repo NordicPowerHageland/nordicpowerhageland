@@ -45,7 +45,7 @@ function item(a, open, leden){
     <div><h3>${esc(a.titel)}</h3>
       <div class="meta">${esc(a.plaats||"Plaats volgt")} · ${uur}${a.noot ? " · "+esc(a.noot) : ""}</div>${vertrek}
       <div style="margin-top:8px">${pills}</div></div>
-    ${leden ? `<div class="r">${doel && doel!=="nog te bepalen" ? `<a class="btn ghost small" href="${maps}" target="_blank" rel="noopener">Route</a>` : ""}<button type="button" class="btn ghost small agenda-knop" data-agenda="${AGENDA.push(a)-1}">In mijn agenda</button></div>` : ""}
+    <div class="r">${leden && doel && doel!=="nog te bepalen" ? `<a class="btn ghost small" href="${maps}" target="_blank" rel="noopener">Route</a>` : ""}<button type="button" class="btn ghost small agenda-knop" data-agenda="${AGENDA.push(leden ? a : Object.assign({}, a, {adres:"", ledennoot:"", publiek:true}))-1}">In mijn agenda</button></div>
   </li>`;
 }
 function wie(a){
@@ -65,7 +65,7 @@ function agendaTijden(a){
 const utc=t=>t.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
 function agendaInfo(a){
   return [a.noot, a.ledennoot, a.organisator?"Organisator: "+a.organisator:"", a.begeleiding?"Begeleiding: "+a.begeleiding:"",
-    (a.km&&!/^\s*[–-]\s*$/.test(a.km))?a.km+" km":"", "Nordic Power Hageland – https://nordicpowerhageland.be/leden.html"].filter(Boolean).join("\n");
+    (a.km&&!/^\s*[–-]\s*$/.test(a.km))?a.km+" km":"", "Nordic Power Hageland – https://nordicpowerhageland.be/"+(a.publiek?"kalender.html":"leden.html")].filter(Boolean).join("\n");
 }
 function agendaGoogle(a){
   const [s,e]=agendaTijden(a);
