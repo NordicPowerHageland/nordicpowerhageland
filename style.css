@@ -136,5 +136,27 @@ section.alt{background:var(--bg2)}
 
 .steps.wide li{grid-template-columns:150px 1fr}
 @media (max-width:600px){.steps.wide li{grid-template-columns:1fr;gap:4px}}
+.lock .wwveld{position:relative;margin:8px 0 16px}
+.lock .wwveld input{margin:0;padding-right:52px}
+.lock .oog{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;padding:8px;color:var(--green,#1E3A2B);cursor:pointer;line-height:0}
+.lock .oog:hover{color:#9C4F2D}
 .cal .d .wd{display:block;font-family:var(--sans,Inter,sans-serif);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--rust,#9C4F2D);margin-bottom:4px}
 .nieuws{list-style:none;padding:0;margin:12px 0 0}.nieuws li{padding:14px 0;border-top:1px solid var(--line)}.nieuws li:first-child{border-top:0}.nieuws b{display:block;margin-bottom:2px}
+/* herwerking dec 2026 */
+.nav{gap:20px}.nav a{font-size:14.5px}
+.vragen{list-style:none;padding:0;margin:0 0 8px;display:grid;gap:10px}
+.vragen li{font-family:var(--serif,Newsreader,serif);font-size:21px;line-height:1.35;padding-left:26px;position:relative}
+.vragen li:before{content:"?";position:absolute;left:0;color:var(--rust);font-weight:600}
+a.card.blok{text-decoration:none;color:var(--ink);display:flex;flex-direction:column;transition:border-color .15s,transform .15s}
+a.card.blok:hover{border-color:var(--rust);transform:translateY(-2px)}
+a.card.blok .meer{margin-top:auto;padding-top:12px;color:var(--rust);font-weight:600;font-size:14px}
+.checks{list-style:none;padding:0;margin:20px 0;display:grid;gap:12px}
+.checks li{padding-left:28px;position:relative}
+.checks li:before{content:"✓";position:absolute;left:0;color:var(--rust);font-weight:700}
+.cards.lessen .card ul{padding-left:18px;margin:10px 0 0}
+.cards.lessen .card li{margin:6px 0;font-size:15px}
+@media (max-width:1180px){
+  .menu-btn{display:block}
+  .nav{display:none;position:absolute;top:96px;left:0;right:0;background:var(--bg);flex-direction:column;align-items:flex-start;padding:16px 24px 24px;border-bottom:1px solid var(--line);gap:14px;z-index:20}
+  .nav.open{display:flex}
+}
