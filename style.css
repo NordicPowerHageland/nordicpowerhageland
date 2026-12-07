@@ -31,7 +31,7 @@ a{color:var(--green)}
 .menu-btn{display:none;background:none;border:1px solid var(--line);width:48px;height:48px;cursor:pointer;font-size:22px;color:var(--ink)}
 @media (max-width:900px){
   .menu-btn{display:block}
-  .nav{display:none;position:absolute;top:96px;left:0;right:0;background:var(--bg);flex-direction:column;align-items:flex-start;padding:16px 24px 24px;border-bottom:1px solid var(--line);gap:14px}
+  .nav{display:none;position:absolute;top:112px;left:0;right:0;background:var(--bg);flex-direction:column;align-items:flex-start;padding:16px 24px 24px;border-bottom:1px solid var(--line);gap:14px}
   .nav.open{display:flex}
   .brand img{height:62px}
 }
@@ -165,7 +165,7 @@ a.card.blok .meer{margin-top:auto;padding-top:12px;color:var(--rust);font-weight
 .cards.lessen .card li{margin:6px 0;font-size:15px}
 @media (max-width:1180px){
   .menu-btn{display:block}
-  .nav{display:none;position:absolute;top:96px;left:0;right:0;background:var(--bg);flex-direction:column;align-items:flex-start;padding:16px 24px 24px;border-bottom:1px solid var(--line);gap:14px;z-index:20}
+  .nav{display:none;position:absolute;top:112px;left:0;right:0;background:var(--bg);flex-direction:column;align-items:flex-start;padding:16px 24px 24px;border-bottom:1px solid var(--line);gap:14px;z-index:20}
   .nav.open{display:flex}
 }
 .cards.two{grid-template-columns:repeat(2,1fr);margin-top:16px}
