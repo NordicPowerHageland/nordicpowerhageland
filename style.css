@@ -23,8 +23,8 @@ a{color:var(--green)}
 
 /* header */
 .site-header{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
-.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:96px}
-.brand img{height:64px;width:auto;mix-blend-mode:multiply}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:112px}
+.brand img{height:84px;width:auto;mix-blend-mode:multiply}
 .nav{display:flex;align-items:center;gap:28px}
 .nav a{text-decoration:none;color:var(--ink);font-size:15px;font-weight:500}
 .nav a:hover,.nav a[aria-current=page]{color:var(--rust)}
@@ -33,7 +33,7 @@ a{color:var(--green)}
   .menu-btn{display:block}
   .nav{display:none;position:absolute;top:96px;left:0;right:0;background:var(--bg);flex-direction:column;align-items:flex-start;padding:16px 24px 24px;border-bottom:1px solid var(--line);gap:14px}
   .nav.open{display:flex}
-  .brand img{height:52px}
+  .brand img{height:62px}
 }
 
 /* buttons */
