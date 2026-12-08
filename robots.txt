@@ -1,5 +1,4 @@
 User-agent: *
-Disallow: /leden.html
-Disallow: /blog-schrijven.html
+Allow: /
 
 Sitemap: https://nordicpowerhageland.be/sitemap.xml
