@@ -61,13 +61,13 @@ function item(a, open, leden){
     <div class="d"><span class="wd">${DAG_KORT[d.getDay()]}</span><b>${d.getDate()}</b><span>${KORT[d.getMonth()]}</span></div>
     <div><h3>${esc(a.titel)}</h3>
       <div class="meta">${esc(a.plaats||"Plaats volgt")} · ${uur}${a.noot ? " · "+esc(a.noot) : ""}</div>${vertrek}
-      <div style="margin-top:8px">${pills}</div></div>
-    <div class="r">${leden && doel && doel!=="nog te bepalen" ? `<a class="btn ghost small" href="${maps}" target="_blank" rel="noopener">Route</a>` : ""}<button type="button" class="btn ghost small agenda-knop" data-agenda="${AGENDA.push(leden ? a : Object.assign({}, a, {adres:"", ledennoot:"", publiek:true}))-1}">In mijn agenda</button></div>
+      <div class="pills">${pills}</div></div>
+    <div class="r">${leden && doel && doel!=="nog te bepalen" ? `<a class="btn ghost small" href="${maps}" target="_blank" rel="noopener">Route</a>` : ""}<button type="button" class="btn ghost small agenda-knop" data-agenda="${AGENDA.push(leden ? a : Object.assign({}, a, {adres:"", ledennoot:"", publiek:true}))-1}">+ Agenda</button></div>
   </li>`;
 }
 function wie(a){
   const o=(a.organisator||"").trim(), b=(a.begeleiding||"").trim();
-  return `<div class="meta"><b>Organisator:</b> ${o ? esc(o) : "volgt"}</div><div class="meta"><b>Begeleiding:</b> ${b ? esc(b) : "volgt"}</div>`;
+  return `<div class="meta"><b>Organisator:</b> ${o ? esc(o) : "volgt"} · <b>Begeleiding:</b> ${b ? esc(b) : "volgt"}</div>`;
 }
 
 /* ---------- "In mijn agenda" (alleen ledenpagina) ---------- */
