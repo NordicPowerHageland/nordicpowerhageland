@@ -44,6 +44,7 @@ async function ontsleutel(ww){
   return new TextDecoder().decode(pt);
 }
 function initBlogForm(){
+window.addEventListener("pageshow",()=>{const k=document.getElementById("bf-knop");if(k){k.disabled=false;k.textContent="Verstuur je verhaal →";}});
 const f=document.getElementById("blogform"),knop=document.getElementById("bf-knop"),err=document.getElementById("bf-err");
 if(new URLSearchParams(location.search).has("bedankt")){f.hidden=true;document.getElementById("bf-bedankt").hidden=false;}
 function verklein(file){return new Promise(res=>{
@@ -60,11 +61,14 @@ f.addEventListener("submit",async e=>{
   if(inp.files.length>5){err.textContent="Kies maximaal 5 foto's.";return;}
   knop.disabled=true;knop.textContent="Even geduld…";
   try{
-    if(inp.files.length&&window.DataTransfer){const dt=new DataTransfer();
-      for(const fl of inp.files) dt.items.add(await verklein(fl));
-      let tot=0;for(const fl of dt.files) tot+=fl.size;
+    f.querySelectorAll(".bf-extra").forEach(x=>x.remove());inp.setAttribute("name","attachment");
+    if(inp.files.length&&window.DataTransfer){const lijst=[];
+      for(const fl of inp.files) lijst.push(await verklein(fl));
+      let tot=0;for(const fl of lijst) tot+=fl.size;
       if(tot>9.5*1024*1024){err.textContent="De foto's zijn samen te groot. Kies er minder.";knop.disabled=false;knop.textContent="Verstuur je verhaal →";return;}
-      inp.files=dt.files;}
+      const velden=lijst.map((fl,n)=>{const dt=new DataTransfer();dt.items.add(fl);const x=document.createElement("input");
+        x.type="file";x.name="foto"+(n+1);x.className="bf-extra";x.hidden=true;x.files=dt.files;return x;});
+      velden.forEach(x=>f.appendChild(x));inp.removeAttribute("name");}
   }catch(x){}
   document.getElementById("bf-subject").value="Blogverhaal: "+document.getElementById("bf-titel").value;
   document.getElementById("bf-next").value=location.href.split("?")[0].split("#")[0]+"?bedankt=1#schrijf";
