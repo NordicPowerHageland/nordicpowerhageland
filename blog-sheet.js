@@ -4,7 +4,7 @@
    tabblad "Blog". Alleen rijen met een vinkje in kolom "Online" worden getoond.
    Zolang BLOG_CSV leeg is, doet dit script niets (de site blijft zoals ze is).
    ========================================================== */
-const BLOG_CSV = ""; /* link "Publiceren op internet" (CSV) van tabblad Blog */
+const BLOG_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRN50ocA8g4Gjf-nIYQQwGMxb1a7XZinshBefNE4MH7AIAo22VHQ5zuqK7WRaHoMqB_Y1aLA1eV7je8/pub?gid=0&single=true&output=csv"; /* link "Publiceren op internet" (CSV) van tabblad Blog */
 
 const MAANDEN = ["januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"];
 
