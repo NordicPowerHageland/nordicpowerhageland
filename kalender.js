@@ -17,26 +17,17 @@ const ZONDAGSTAPPEN = [
   {"datum": "2027-01-03", "titel": "Eerst wandeling van het nieuwe jaar", "km": "7-11", "tempo": "Goed tempo", "uur": "10:00 u", "begeleiding": "Veerle", "organisator": "Veerle"},
   {"datum": "2027-01-10", "titel": "Opvelp: Berkenhof en natuurgebied Hazeberg", "plaats": "Bierbeek (Opvelp)", "adres": "Parking Velpestraat, Opvelp", "km": "8,2", "tempo": "Goed tempo", "uur": "10.00 u stipt", "noot": "Vooral natuurpaden: stevige schoenen aanbevolen (kan modderig zijn).", "begeleiding": "Tomasz", "organisator": "Tomasz"},
   {"datum": "2027-01-17", "titel": "Welkom 2027: nieuwjaarswandeling met drink", "km": "7–11", "tempo": "Goed tempo", "uur": "10.00–11.30 u", "begeleiding": "Sonia", "organisator": "Sonia - Tomasz"},
-  {"datum": "2027-01-30", "titel": "Zeewandeling Blankenberge en Uitkerkse polder", "plaats": "Blankenberge", "uur": "10.00 u", "organisator": "YNWA", "alleenLeden": true},
   {"datum": "2027-01-31", "titel": "Zondagse nordic walk", "km": "7-11", "tempo": "Goed tempo", "uur": "10:00 u", "organisator": "Sonia"},
   {"datum": "2027-02-07", "titel": "Zondagse nordic walk", "km": "7-11", "tempo": "Goed tempo", "uur": "10:00 u", "organisator": "Sonia"},
   {"datum": "2027-02-14", "titel": "Zondagse nordic walk", "km": "7-11", "tempo": "Goed tempo", "uur": "10:00 u", "organisator": "Sonia"},
   {"datum": "2027-02-21", "titel": "Zondagse nordic walk", "km": "7-11", "tempo": "Goed tempo", "uur": "10:00 u", "organisator": "Sonia"},
   {"datum": "2027-02-28", "titel": "Stappen in Zelem met Luc en Andrea", "plaats": "Halen (Zelem)", "km": "7–11", "tempo": "Goed tempo", "uur": "10.00–11.30 u", "noot": "Achteraf een drankje.", "begeleiding": "Luc en Andrea", "organisator": "Luc - Andrea", "alleenLeden": true},
-  {"datum": "2027-03-07", "titel": "YNWA-maandwandeling", "uur": "13:30 u", "organisator": "YNWA Pajottenland", "alleenLeden": true},
   {"datum": "2027-03-07", "titel": "Zondagse nordic walk", "km": "7-11", "tempo": "Goed tempo", "uur": "10:00 u", "organisator": "Sonia"},
   {"datum": "2027-03-14", "titel": "Opfrisles Nordic Walking (ALFA-techniek)", "plaats": "nog te bepalen", "km": "–", "tempo": "Rustig, techniek", "uur": "10.00–11.30 u", "ledennoot": "€5 per persoon, ter plaatse te betalen", "begeleiding": "Tomasz", "organisator": "Tomasz", "alleenLeden": true},
   {"datum": "2027-03-21", "titel": "Zondagse nordic walk", "km": "7-11", "tempo": "Goed tempo", "uur": "10:00 u", "organisator": "Sonia"},
   {"datum": "2027-03-28", "titel": "Zondagse nordic walk", "km": "7-11", "tempo": "Goed tempo", "uur": "10:00 u", "organisator": "Sonia"},
-  {"datum": "2027-04-04", "titel": "YNWA-maandwandeling", "uur": "09:30 u", "organisator": "YNWA Leuven", "alleenLeden": true},
   {"datum": "2027-04-11", "titel": "Jodoigne: veldwegen ten zuiden van de stad", "plaats": "Geldenaken (Jodoigne)", "adres": "Parking Pré-Pastur, centrum Jodoigne", "km": "8,6", "tempo": "Goed tempo", "uur": "10.00 u", "noot": "Weinig asfalt, vooral veld- en graswegen.", "begeleiding": "Tomasz", "organisator": "Tomasz"},
-  {"datum": "2027-05-02", "titel": "YNWA-dagwandeling", "plaats": "Heusden-Zolder", "uur": "10:00 u", "noot": "Dagwandeling met picknick", "organisator": "YNWA", "alleenLeden": true},
   {"datum": "2027-06-20", "titel": "Reis van 20 tot 25 juni naar Bach-Oostenrijk", "plaats": "Bach", "organisator": "Willy Vanderstraeten", "alleenLeden": true},
-  {"datum": "2027-07-11", "titel": "YNWA-dagwandeling", "plaats": "Corsendonck", "uur": "10:00 u", "noot": "Dagwandeling gevolgd door gezellig samenzijn", "organisator": "YNWA", "alleenLeden": true},
-  {"datum": "2027-09-10", "titel": "YNWA week-end in Belgisch Picardië", "plaats": "Mont-Saint-Aubert", "uur": "14:00 u", "noot": "Week-end", "organisator": "YNWA", "alleenLeden": true},
-  {"datum": "2027-10-03", "titel": "YNWA maandwandeling", "uur": "09:30 u", "organisator": "YNWA Leuven", "alleenLeden": true},
-  {"datum": "2027-11-07", "titel": "YNWA maandwandeling", "uur": "13:30 u", "organisator": "YNWA Pajottenland", "alleenLeden": true},
-  {"datum": "2027-12-05", "titel": "YNWA maandwandeling", "plaats": "Jodoigne", "km": "8-10-15", "uur": "09:30 u", "organisator": "Nordic Power Hageland"},
 ]
 
 const OPEN_ACTIVITEITEN = [
@@ -160,6 +151,7 @@ async function laadSheet(){
       const g=n=>{const i=col(n);return i<0?"":(r[i]||"").trim();};
       const datum=normDatum(g("datum")); if(!datum) return;
       const a={datum,titel:g("titel")||"Zondagse nordic walk",plaats:g("gemeente"),adres:g("vertrekplaats"),km:g("km"),tempo:g("tempo"),uur:g("uur"),noot:g("opmerking"),ledennoot:g("opmerking leden"),begeleiding:g("begeleiding"),organisator:g("organisator")||g("organisatie"),alleenLeden:/^\s*(alleen\s*)?leden\s*$/i.test(g("tonen op"))};
+      if(/ynwa/i.test(a.titel+" "+a.organisator)) return; // YNWA-activiteiten niet tonen
       (g("soort").toLowerCase().startsWith("open")?o:z).push(a);
     });
     const sorteer=l=>l.sort((a,b)=>a.datum.localeCompare(b.datum));
