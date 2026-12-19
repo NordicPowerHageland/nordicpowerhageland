@@ -179,10 +179,10 @@ async function toonNieuws(){
     const rows=parseCSV(await res.text()); if(rows.length<2) return;
     const h=rows[0].map(x=>x.trim().toLowerCase());
     const col=w=>h.findIndex(x=>x.startsWith(w));
-    const iD=col("datum"),iT=col("titel"),iX=col("tekst"),iTot=col("tonen tot"),iJa=col("tonen (");
+    const iD=col("datum"),iT=col("titel"),iX=col("tekst"),iTot=col("tonen tot"),iJa=h.findIndex(x=>x.startsWith("op de site")||x.startsWith("tonen ("));
     const vandaag=new Date().toISOString().slice(0,10);
-    const lijst=rows.slice(1).map(r=>({d:normDatum(r[iD]||""),t:(r[iT]||"").trim(),x:(r[iX]||"").trim(),tot:normDatum(iTot>=0?r[iTot]||"":""),ja:(iJa>=0?(r[iJa]||"ja"):"ja").trim().toLowerCase()}))
-      .filter(n=>n.t && n.ja!=="nee" && !(n.tot && n.tot<vandaag))
+    const lijst=rows.slice(1).map(r=>({d:normDatum(r[iD]||""),t:(r[iT]||"").trim(),x:(r[iX]||"").trim(),tot:normDatum(iTot>=0?r[iTot]||"":""),ja:(iJa>=0?(r[iJa]||""):"ja").trim().toLowerCase()}))
+      .filter(n=>n.t && ["true","ja","waar","x"].includes(n.ja) && !(n.tot && n.tot<vandaag))
       .sort((a,b)=>(b.d||"").localeCompare(a.d||""));
     if(!lijst.length) return;
     el.innerHTML=lijst.map(n=>`<li><b>${esc(n.t)}</b>${n.x?" "+esc(n.x).replace(/\n/g,"<br>"):""}</li>`).join("");
