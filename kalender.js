@@ -169,3 +169,22 @@ function toonAlles(){
     v.innerHTML = n ? `<b>${parse(n.datum).getDate()} ${MAANDEN[parse(n.datum).getMonth()]}</b> · ${esc(n.titel)}${n.plaats ? ", "+esc(n.plaats) : ""}` : "Nieuwe data volgen binnenkort."; }
 }
 document.addEventListener("DOMContentLoaded",async()=>{ toonAlles(); if(await laadSheet()) toonAlles(); });
+
+/* ---- Clubnieuws (tab "Nieuws" in de kalender-Excel) ---- */
+const NIEUWS_CSV = SHEET_CSV.replace(/gid=\d+/,"gid=190551338");
+async function toonNieuws(){
+  const el=document.getElementById("clubnieuws"); if(!el) return;
+  try{
+    const res=await fetch(NIEUWS_CSV+"&t="+Date.now()); if(!res.ok) return;
+    const rows=parseCSV(await res.text()); if(rows.length<2) return;
+    const h=rows[0].map(x=>x.trim().toLowerCase());
+    const col=w=>h.findIndex(x=>x.startsWith(w));
+    const iD=col("datum"),iT=col("titel"),iX=col("tekst"),iTot=col("tonen tot"),iJa=col("tonen (");
+    const vandaag=new Date().toISOString().slice(0,10);
+    const lijst=rows.slice(1).map(r=>({d:normDatum(r[iD]||""),t:(r[iT]||"").trim(),x:(r[iX]||"").trim(),tot:normDatum(iTot>=0?r[iTot]||"":""),ja:(iJa>=0?(r[iJa]||"ja"):"ja").trim().toLowerCase()}))
+      .filter(n=>n.t && n.ja!=="nee" && !(n.tot && n.tot<vandaag))
+      .sort((a,b)=>(b.d||"").localeCompare(a.d||""));
+    if(!lijst.length) return;
+    el.innerHTML=lijst.map(n=>`<li><b>${esc(n.t)}</b>${n.x?" "+esc(n.x).replace(/\n/g,"<br>"):""}</li>`).join("");
+  }catch(e){}
+}
