@@ -206,3 +206,30 @@ button.btn.ghost{cursor:pointer;font-family:inherit}
 .cal .r{justify-content:flex-start;padding-top:4px}
 @media (max-width:980px){.cal{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:600px){.cal{grid-template-columns:1fr}.cal li{display:flex}}
+
+/* clubnieuws */
+#clubnieuws{margin:14px 0 28px}
+.nw-label{display:inline-block;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;border-radius:2px;background:var(--green);color:#fff}
+.nw-label.belangrijk{background:var(--rust)}
+.nw-label.gewoon{background:#e9e5d8;color:var(--green)}
+.nw-top{display:grid;grid-template-columns:260px 1fr;background:#fff;border:1px solid var(--line);overflow:hidden}
+.nw-top .foto{background:center/cover no-repeat;min-height:240px;position:relative}
+.nw-top .datum{position:absolute;left:16px;top:16px;background:var(--bg);text-align:center;padding:8px 12px;border-top:3px solid var(--rust)}
+.nw-top .datum b{display:block;font:500 34px/1 var(--serif);color:var(--green)}
+.nw-top .datum span{display:block;font:600 11px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.nw-top .in{padding:22px 26px}
+.nw-top h4{font:500 28px/1.15 var(--serif);margin:10px 0 12px;color:var(--ink)}
+.nw-feit{display:grid;grid-template-columns:22px 1fr;gap:6px 10px;margin:0 0 14px;font-size:15px}
+.nw-feit dt{margin:0}.nw-feit dd{margin:0}.nw-feit dd b{font-weight:600}
+.nw-tekst{color:var(--muted);font-size:15px;line-height:1.55;margin:0 0 14px}
+.nw-knoppen{display:flex;gap:8px;flex-wrap:wrap;position:relative}
+.nw-knoppen .btn{padding:8px 14px;font-size:12px}
+.nw-rest{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:14px}
+.nw-kaart{background:#fff;border:1px solid var(--line);border-left:4px solid var(--green);padding:16px 18px}
+.nw-kaart.belangrijk{border-left-color:var(--rust)}
+.nw-kaart.gewoon{border-left-color:#cfc8b3}
+.nw-kaart .wanneer{font:600 12px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:10px 0 6px}
+.nw-kaart h4{font:500 21px/1.2 var(--serif);margin:0 0 8px}
+.nw-kaart .nw-feit{font-size:14px}
+.nw-kaart .nw-tekst{font-size:14px;margin-bottom:10px}
+@media(max-width:700px){.nw-top{grid-template-columns:1fr}.nw-top .foto{min-height:170px}.nw-rest{grid-template-columns:1fr}.nw-top h4{font-size:24px}.nw-top .in{padding:18px}}

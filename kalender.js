@@ -170,21 +170,78 @@ function toonAlles(){
 }
 document.addEventListener("DOMContentLoaded",async()=>{ toonAlles(); if(await laadSheet()) toonAlles(); });
 
-/* ---- Clubnieuws (tab "Nieuws" in de kalender-Excel) ---- */
+/* ---- Clubnieuws (blad "Nieuws" in de kalender-Excel) ---- */
 const NIEUWS_CSV = SHEET_CSV.replace(/gid=\d+/,"gid=190551338");
+const NW_DAGEN = ["zondag","maandag","dinsdag","woensdag","donderdag","vrijdag","zaterdag"];
+const FOTOS = ["groep-sneeuw","sneeuw-klim","alfa-techniek","bladertunnel","herfstpad","rijppad","stokken-plas","tegenlicht","weide-stokken"];
+const NIEUWS_RESERVE = [
+  {bericht:"2026-12-18",soort:"Activiteit",titel:"Welkom 2027: nieuwjaarswandeling met receptie",wanneer:"2027-01-17",uur:"10.00 u · tot ongeveer 11.30 u",waar:"Hero Outdoor, Tienen",afstand:"7 tot 11 km aan goed tempo · of korte walking van ± 5 km",wie:"Begeleiding: Tomasz · Organisatie: Sonia en Tomasz",extra:"Daarna nieuwjaarsreceptie met een hapje en een drankje, aangeboden door onze sponsor Hero Outdoor",foto:"groep-sneeuw",tot:"2027-01-17"},
+  {bericht:"2026-12-18",soort:"Belangrijk",titel:"Opfrisles ALFA-techniek",wanneer:"2027-03-14",uur:"10.00 u",waar:"Plaats volgt",wie:"Tomasz",extra:"€5 per persoon, ter plaatse te betalen",tekst:"Werk je techniek bij met Tomasz.",foto:"alfa-techniek",tot:"2027-03-14"},
+  {bericht:"2026-12-05",soort:"Nieuws",titel:"Welkom op onze nieuwe website!",tekst:"Hier vind je voortaan de kalender, de vertrekplaatsen en het clubnieuws. Bewaar deze pagina bij je favorieten."}
+];
+function nwDatumLang(iso){ const d=parse(iso); return `${NW_DAGEN[d.getDay()]} ${d.getDate()} ${MAANDEN[d.getMonth()].toLowerCase()} ${d.getFullYear()}`; }
+function nwSoort(s){ s=(s||"").toLowerCase(); return s.startsWith("activ")?"activiteit":s.startsWith("belang")?"belangrijk":"gewoon"; }
+function nwFeiten(n){
+  const r=[];
+  if(n.uur) r.push(["🕙",`<b>${esc(n.uur)}</b>`]);
+  if(n.waar) r.push(["📍",esc(n.waar)]);
+  if(n.afstand) r.push(["👟",esc(n.afstand)]);
+  if(n.wie) r.push(["👥",esc(n.wie)]);
+  if(n.extra) r.push(["✨",esc(n.extra)]);
+  return r.length?`<dl class="nw-feit">${r.map(([i,t])=>`<dt>${i}</dt><dd>${t}</dd>`).join("")}</dl>`:"";
+}
+function nwKnoppen(n){
+  if(!n.wanneer) return "";
+  const doel=n.adres||n.waar; const k=[];
+  k.push(`<button type="button" class="btn small agenda-knop" data-agenda="${AGENDA.push({datum:n.wanneer,titel:n.titel,plaats:n.waar||"",adres:n.adres||"",uur:n.uur||"",noot:n.extra||""})-1}">+ Agenda</button>`);
+  if(doel && !/volgt|te bepalen/i.test(doel)) k.push(`<a class="btn ghost small" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(doel)}">Route</a>`);
+  return `<div class="nw-knoppen">${k.join("")}</div>`;
+}
+function nwTekst(n){ return n.tekst?`<p class="nw-tekst">${esc(n.tekst).replace(/\n/g,"<br>")}</p>`:""; }
+function nwGroot(n){
+  const so=nwSoort(n.soort); const foto=FOTOS.includes((n.foto||"").trim())?n.foto.trim():"groep-sneeuw";
+  let datum="";
+  if(n.wanneer){ const d=parse(n.wanneer); datum=`<div class="datum"><span>${NW_DAGEN[d.getDay()]}</span><b>${d.getDate()}</b><span>${KORT[d.getMonth()]} ${d.getFullYear()}</span></div>`; }
+  return `<article class="nw-top"><div class="foto" style="background-image:url(${foto}.jpg)">${datum}</div><div class="in">
+    <span class="nw-label ${so}">${esc(n.soort||"Nieuws")}</span><h4>${esc(n.titel)}</h4>${nwFeiten(n)}${nwTekst(n)}${nwKnoppen(n)}</div></article>`;
+}
+function nwKlein(n){
+  const so=nwSoort(n.soort);
+  const wanneer=n.wanneer?nwDatumLang(n.wanneer)+(n.uur?" · "+n.uur.split("·")[0].trim():""):(n.bericht?nwDatumLang(n.bericht):"");
+  return `<article class="nw-kaart ${so}"><span class="nw-label ${so}">${esc(n.soort||"Nieuws")}</span>
+    ${wanneer?`<div class="wanneer">${esc(wanneer)}</div>`:""}<h4>${esc(n.titel)}</h4>${nwFeiten(n)}${nwTekst(n)}${nwKnoppen(n)}</article>`;
+}
+function renderNieuws(el,lijst){
+  const vandaag=new Date().toISOString().slice(0,10);
+  lijst=lijst.filter(n=>n.titel && !(n.tot && n.tot<vandaag));
+  if(!lijst.length){ el.innerHTML=`<p class="muted">Nog geen nieuws. Binnenkort meer!</p>`; return; }
+  // groot bovenaan: eerstvolgende activiteit of belangrijk bericht dat nog moet komen
+  const kom=lijst.filter(n=>n.wanneer && n.wanneer>=vandaag && nwSoort(n.soort)!=="gewoon").sort((a,b)=>a.wanneer.localeCompare(b.wanneer));
+  const top=kom[0]||null;
+  const rest=lijst.filter(n=>n!==top).sort((a,b)=>{
+    const ka=a.wanneer&&a.wanneer>=vandaag?"0"+a.wanneer:"1"+(9999-(+(a.bericht||"0").slice(0,4)))+(a.bericht||"");
+    const kb=b.wanneer&&b.wanneer>=vandaag?"0"+b.wanneer:"1"+(9999-(+(b.bericht||"0").slice(0,4)))+(b.bericht||"");
+    return ka<kb?-1:ka>kb?1:(b.bericht||"").localeCompare(a.bericht||"");
+  });
+  el.innerHTML=(top?nwGroot(top):"")+(rest.length?`<div class="nw-rest">${rest.map(nwKlein).join("")}</div>`:"");
+}
 async function toonNieuws(){
   const el=document.getElementById("clubnieuws"); if(!el) return;
+  let lijst=null;
   try{
-    const res=await fetch(NIEUWS_CSV+"&t="+Date.now()); if(!res.ok) return;
-    const rows=parseCSV(await res.text()); if(rows.length<2) return;
-    const h=rows[0].map(x=>x.trim().toLowerCase());
-    const col=w=>h.findIndex(x=>x.startsWith(w));
-    const iD=col("datum"),iT=col("titel"),iX=col("tekst"),iTot=col("tonen tot"),iJa=h.findIndex(x=>x.startsWith("op de site")||x.startsWith("tonen ("));
-    const vandaag=new Date().toISOString().slice(0,10);
-    const lijst=rows.slice(1).map(r=>({d:normDatum(r[iD]||""),t:(r[iT]||"").trim(),x:(r[iX]||"").trim(),tot:normDatum(iTot>=0?r[iTot]||"":""),ja:(iJa>=0?(r[iJa]||""):"ja").trim().toLowerCase()}))
-      .filter(n=>n.t && ["true","ja","waar","x"].includes(n.ja) && !(n.tot && n.tot<vandaag))
-      .sort((a,b)=>(b.d||"").localeCompare(a.d||""));
-    if(!lijst.length) return;
-    el.innerHTML=lijst.map(n=>`<li><b>${esc(n.t)}</b>${n.x?" "+esc(n.x).replace(/\n/g,"<br>"):""}</li>`).join("");
+    const res=await fetch(NIEUWS_CSV+"&t="+Date.now());
+    if(res.ok){
+      const rows=parseCSV(await res.text());
+      const h=rows[0].map(x=>x.trim().toLowerCase());
+      const c=w=>h.findIndex(x=>x.startsWith(w));
+      const k={bericht:c("datum bericht"),soort:c("soort"),titel:c("titel"),wanneer:c("wanneer"),uur:c("uur"),waar:c("waar"),adres:c("adres"),afstand:c("afstand"),wie:c("wie"),extra:c("extra"),tekst:c("tekst"),foto:c("foto"),tot:c("tonen tot"),aan:c("op de site")};
+      if(k.titel>=0){
+        const g=(r,i)=>i>=0?(r[i]||"").trim():"";
+        lijst=rows.slice(1).filter(r=>["true","waar","ja","x"].includes(g(r,k.aan).toLowerCase())).map(r=>({
+          bericht:normDatum(g(r,k.bericht)),soort:g(r,k.soort),titel:g(r,k.titel),wanneer:normDatum(g(r,k.wanneer)),uur:g(r,k.uur),waar:g(r,k.waar),adres:g(r,k.adres),
+          afstand:g(r,k.afstand),wie:g(r,k.wie),extra:g(r,k.extra),tekst:g(r,k.tekst),foto:g(r,k.foto),tot:normDatum(g(r,k.tot))}));
+      }
+    }
   }catch(e){}
+  renderNieuws(el, lijst||NIEUWS_RESERVE);
 }
