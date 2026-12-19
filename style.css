@@ -233,3 +233,7 @@ button.btn.ghost{cursor:pointer;font-family:inherit}
 .nw-kaart .nw-feit{font-size:14px}
 .nw-kaart .nw-tekst{font-size:14px;margin-bottom:10px}
 @media(max-width:700px){.nw-top{grid-template-columns:1fr}.nw-top .foto{min-height:170px}.nw-rest{grid-template-columns:1fr}.nw-top h4{font-size:24px}.nw-top .in{padding:18px}}
+.nw-top.banner{grid-template-columns:1fr}
+.nw-banner{display:block;width:100%;height:auto;background:#fff;border-bottom:1px solid var(--line)}
+.nw-wanneer{font:600 13px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:12px 0 0}
+.nw-top.banner h4{margin-top:6px}

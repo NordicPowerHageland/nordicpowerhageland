@@ -173,9 +173,10 @@ document.addEventListener("DOMContentLoaded",async()=>{ toonAlles(); if(await la
 /* ---- Clubnieuws (blad "Nieuws" in de kalender-Excel) ---- */
 const NIEUWS_CSV = SHEET_CSV.replace(/gid=\d+/,"gid=190551338");
 const NW_DAGEN = ["zondag","maandag","dinsdag","woensdag","donderdag","vrijdag","zaterdag"];
-const FOTOS = ["groep-sneeuw","sneeuw-klim","alfa-techniek","bladertunnel","herfstpad","rijppad","stokken-plas","tegenlicht","weide-stokken"];
+const BANNERS = ["nieuwjaarsreceptie"];
+const FOTOS = ["nieuwjaarsreceptie","groep-sneeuw","sneeuw-klim","alfa-techniek","bladertunnel","herfstpad","rijppad","stokken-plas","tegenlicht","weide-stokken"];
 const NIEUWS_RESERVE = [
-  {bericht:"2026-12-18",soort:"Activiteit",titel:"Welkom 2027: nieuwjaarswandeling met receptie",wanneer:"2027-01-17",uur:"10.00 u · tot ongeveer 11.30 u",waar:"Hero Outdoor, Tienen",afstand:"7 tot 11 km aan goed tempo · of korte walking van ± 5 km",wie:"Begeleiding: Tomasz · Organisatie: Sonia en Tomasz",extra:"Daarna nieuwjaarsreceptie met een hapje en een drankje, aangeboden door onze sponsor Hero Outdoor",foto:"groep-sneeuw",tot:"2027-01-17"},
+  {bericht:"2026-12-18",soort:"Activiteit",titel:"Welkom 2027: nieuwjaarswandeling met receptie",wanneer:"2027-01-17",uur:"10.00 u · tot ongeveer 11.30 u",waar:"Hero Outdoor, Tienen",afstand:"7 tot 11 km aan goed tempo · of korte walking van ± 5 km",wie:"Begeleiding: Tomasz · Organisatie: Sonia en Tomasz",extra:"Daarna nieuwjaarsreceptie met een hapje en een drankje, aangeboden door onze sponsor Hero Outdoor",foto:"nieuwjaarsreceptie",tot:"2027-01-17"},
   {bericht:"2026-12-18",soort:"Belangrijk",titel:"Opfrisles ALFA-techniek",wanneer:"2027-03-14",uur:"10.00 u",waar:"Plaats volgt",wie:"Tomasz",extra:"€5 per persoon, ter plaatse te betalen",tekst:"Werk je techniek bij met Tomasz.",foto:"alfa-techniek",tot:"2027-03-14"},
   {bericht:"2026-12-05",soort:"Nieuws",titel:"Welkom op onze nieuwe website!",tekst:"Hier vind je voortaan de kalender, de vertrekplaatsen en het clubnieuws. Bewaar deze pagina bij je favorieten."}
 ];
@@ -200,6 +201,11 @@ function nwKnoppen(n){
 function nwTekst(n){ return n.tekst?`<p class="nw-tekst">${esc(n.tekst).replace(/\n/g,"<br>")}</p>`:""; }
 function nwGroot(n){
   const so=nwSoort(n.soort); const foto=FOTOS.includes((n.foto||"").trim())?n.foto.trim():"groep-sneeuw";
+  if(BANNERS.includes(foto)){
+    const wanneer=n.wanneer?nwDatumLang(n.wanneer):"";
+    return `<article class="nw-top banner"><img class="nw-banner" src="${foto}.jpg" alt="${esc(n.titel)}"><div class="in">
+      <span class="nw-label ${so}">${esc(n.soort||"Nieuws")}</span>${wanneer?`<div class="nw-wanneer">${esc(wanneer)}</div>`:""}<h4>${esc(n.titel)}</h4>${nwFeiten(n)}${nwTekst(n)}${nwKnoppen(n)}</div></article>`;
+  }
   let datum="";
   if(n.wanneer){ const d=parse(n.wanneer); datum=`<div class="datum"><span>${NW_DAGEN[d.getDay()]}</span><b>${d.getDate()}</b><span>${KORT[d.getMonth()]} ${d.getFullYear()}</span></div>`; }
   return `<article class="nw-top"><div class="foto" style="background-image:url(${foto}.jpg)">${datum}</div><div class="in">
