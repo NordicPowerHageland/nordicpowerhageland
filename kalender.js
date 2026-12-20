@@ -47,12 +47,12 @@ function item(a, open, leden){
     .map(p=>`<span class="pill">${esc(p)}</span>`).join("");
   const doel = leden && a.adres ? a.adres : a.plaats;
   const maps = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(doel||"");
-  const vertrek = leden ? `<div class="meta"><b>Vertrek:</b> ${a.adres ? esc(a.adres) : "startplaats volgt"}</div><div class="weer" data-weer="${a.datum}" data-weerplaats="${esc((a.plaats||"")+" "+(a.adres||""))}" data-weeruur="${esc(a.uur||"")}" data-weertitel="${esc(a.titel)}" hidden></div>` + wie(a) + (a.ledennoot ? `<div class="meta"><i>${esc(a.ledennoot)}</i></div>` : "") : `<div class="meta"><b>Vertrek:</b> zie ledenpagina</div>` + wie(a);
+  const vertrek = leden ? `<div class="meta"><b>Vertrek:</b> ${a.adres ? esc(a.adres) : "startplaats volgt"}</div>` + wie(a) + (a.ledennoot ? `<div class="meta"><i>${esc(a.ledennoot)}</i></div>` : "") : `<div class="meta"><b>Vertrek:</b> zie ledenpagina</div>` + wie(a);
   return `<li>
     <div class="d"><span class="wd">${DAG_KORT[d.getDay()]}</span><b>${d.getDate()}</b><span>${KORT[d.getMonth()]}</span></div>
     <div><h3>${esc(a.titel)}</h3>
       <div class="meta">${esc(a.plaats||"Plaats volgt")} · ${uur}${a.noot ? " · "+esc(a.noot) : ""}</div>${vertrek}
-      <div class="pills">${pills}</div></div>
+      <div class="pills">${pills}</div>${leden ? `<div class="weer" data-weer="${a.datum}" data-weerplaats="${esc((a.plaats||"")+" "+(a.adres||""))}" data-weeruur="${esc(a.uur||"")}" data-weertitel="${esc(a.titel)}" hidden></div>` : ""}</div>
     <div class="r">${leden && doel && doel!=="nog te bepalen" ? `<a class="btn ghost small" href="${maps}" target="_blank" rel="noopener">Route</a>` : ""}<button type="button" class="btn ghost small agenda-knop" data-agenda="${AGENDA.push(leden ? a : Object.assign({}, a, {adres:"", ledennoot:"", publiek:true}))-1}">+ Agenda</button></div>
   </li>`;
 }
