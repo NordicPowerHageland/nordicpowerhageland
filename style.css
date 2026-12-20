@@ -241,4 +241,5 @@ button.btn.ghost{cursor:pointer;font-family:inherit}
 .weer{display:flex;gap:12px;align-items:center;background:var(--bg2);border-left:3px solid var(--green);padding:10px 14px;margin:14px 0 0;font-size:15px;line-height:1.45;max-width:440px}
 .weer[hidden]{display:none}
 .weer-icoon{font-size:30px;line-height:1}
+.weer small a{white-space:nowrap}
 .weer small{color:var(--muted);font-size:13px}

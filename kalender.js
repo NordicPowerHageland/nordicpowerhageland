@@ -274,7 +274,7 @@ async function toonWeer(el){
   for(const w of el.querySelectorAll("[data-weer]")){
     const dagen=Math.round((parse(w.dataset.weer)-nu)/864e5);
     if(dagen<0||dagen>7||/oostenrijk|\breis\b/i.test(w.dataset.weertitel)) continue;
-    const p=WEER_PLAATSEN.find(x=>x[0].test(w.dataset.weerplaats))||[null,"regio Tienen",50.81,4.94];
+    const p=WEER_PLAATSEN.find(x=>x[0].test(w.dataset.weerplaats))||[null,"Regio Tienen",50.81,4.94];
     const url="https://api.open-meteo.com/v1/forecast?latitude="+p[2]+"&longitude="+p[3]+"&hourly=temperature_2m,precipitation_probability,weather_code,wind_speed_10m&timezone=Europe%2FBrussels&forecast_days=8";
     try{
       cache[url]=cache[url]||fetch(url).then(r=>{ if(!r.ok) throw new Error("weer"); return r.json(); });
@@ -283,8 +283,11 @@ async function toonWeer(el){
       const ix=h.time.map((t,i)=>i).filter(i=>{ const u=+h.time[i].slice(11,13); return h.time[i].slice(0,10)===w.dataset.weer&&u>=s.getHours()&&u<=eind&&h.temperature_2m[i]!=null; });
       if(!ix.length) continue;
       const max=k=>Math.max(...ix.map(i=>h[k][i]||0)), t=ix.map(i=>Math.round(h.temperature_2m[i])), lo=Math.min(...t), hi=Math.max(...t);
-      const [icoon,naam]=weerSoort(max("weather_code"));
-      w.innerHTML=`<span class="weer-icoon" aria-hidden="true">${icoon}</span><span><b>${lo===hi?lo:lo+" tot "+hi} °C, ${naam}</b><br>Kans op neerslag ${Math.round(max("precipitation_probability"))}% · wind ${Math.round(max("wind_speed_10m"))} km/u<br><small>${esc(p[1])}, tijdens de stap${dagen>3?" · nog voorlopig":""} · <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></small></span>`;
+      const kansen=ix.map(i=>h.precipitation_probability[i]).filter(x=>x!=null), kans=kansen.length?Math.round(Math.max(...kansen)):null;
+      let code=max("weather_code");
+      if(kans!==null&&kans<30&&[51,53,55,61,63,65,80,81,82].includes(code)) code=3; // kleine kans op regen: "bewolkt" (ijzel, sneeuw en onweer blijven altijd staan)
+      const [icoon,naam]=weerSoort(code);
+      w.innerHTML=`<span class="weer-icoon" aria-hidden="true">${icoon}</span><span><b>${lo===hi?lo:lo+"–"+hi} °C, ${naam}</b><br>${kans!==null?"Neerslag "+kans+"% · ":""}wind ${Math.round(max("wind_speed_10m"))} km/u<br><small>${esc(p[1])}${dagen>3?" · voorlopig":""} · <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></small></span>`;
       w.hidden=false;
     }catch(err){}
   }
