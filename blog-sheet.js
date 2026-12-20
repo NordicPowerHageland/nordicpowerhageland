@@ -47,7 +47,10 @@ async function toonKaartjes(){
   let lijst;try{lijst=await laadVerhalen();}catch(e){return;}if(!lijst||!lijst.length)return;
   const html=lijst.map(p=>`<a class="post-card" href="verhaal.html?v=${encodeURIComponent(p.slug)}"><img src="${esc(p.foto||"groep-sneeuw.jpg")}" alt="${esc(p.titel)}" loading="lazy" onerror="this.src='groep-sneeuw.jpg'"><div>
 <span class="muted" style="font-size:14px">${esc(datumNL(p.datum))} · ${esc(p.cat)}</span><h3>${esc(p.titel)}</h3><p class="muted">${esc(p.intro)}</p></div></a>`).join("");
-  doel.insertAdjacentHTML("afterbegin",html);}
+  doel.insertAdjacentHTML("afterbegin",html);
+  /* Nieuwste verhaal altijd eerst, ook tussen sheet-verhalen en vaste artikels */
+  const dag=el=>{const m=el.querySelector("span.muted")?.textContent.match(/(\d{1,2}) ([a-z]+) (\d{4})/);return m?+m[3]*10000+(MAANDEN.indexOf(m[2])+1)*100+ +m[1]:0;};
+  [...doel.children].sort((x,y)=>dag(y)-dag(x)).forEach(el=>doel.appendChild(el));}
 
 /* Verhaalpagina: één verhaal tonen */
 async function toonVerhaal(){
