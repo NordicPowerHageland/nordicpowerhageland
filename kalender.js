@@ -47,7 +47,7 @@ function item(a, open, leden){
     .map(p=>`<span class="pill">${esc(p)}</span>`).join("");
   const doel = leden && a.adres ? a.adres : a.plaats;
   const maps = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(doel||"");
-  const vertrek = leden ? `<div class="meta"><b>Vertrek:</b> ${a.adres ? esc(a.adres) : "startplaats volgt"}</div>` + wie(a) + (a.ledennoot ? `<div class="meta"><i>${esc(a.ledennoot)}</i></div>` : "") : `<div class="meta"><b>Vertrek:</b> zie ledenpagina</div>` + wie(a);
+  const vertrek = leden ? `<div class="meta"><b>Vertrek:</b> ${a.adres ? esc(a.adres) : "startplaats volgt"}</div><div class="weer" data-weer="${a.datum}" data-weerplaats="${esc((a.plaats||"")+" "+(a.adres||""))}" data-weeruur="${esc(a.uur||"")}" data-weertitel="${esc(a.titel)}" hidden></div>` + wie(a) + (a.ledennoot ? `<div class="meta"><i>${esc(a.ledennoot)}</i></div>` : "") : `<div class="meta"><b>Vertrek:</b> zie ledenpagina</div>` + wie(a);
   return `<li>
     <div class="d"><span class="wd">${DAG_KORT[d.getDay()]}</span><b>${d.getDate()}</b><span>${KORT[d.getMonth()]}</span></div>
     <div><h3>${esc(a.titel)}</h3>
@@ -110,6 +110,7 @@ function renderLeden(el){
     if(k!==m){ if(m!==-1) html+="</ul>"; html+=`<h3 class="month">${MAANDEN[d.getMonth()]} ${d.getFullYear()}</h3><ul class="cal">`; m=k; }
     html+=item(a,false,true); });
   el.innerHTML = html+"</ul>";
+  toonWeer(el);
 }
 function komend(lijst){ const t=vandaag(); return lijst.filter(a=>parse(a.datum)>=t); }
 function renderLijst(el, lijst, open, max){
@@ -250,4 +251,41 @@ async function toonNieuws(){
     }
   }catch(e){}
   renderNieuws(el, lijst||NIEUWS_RESERVE);
+}
+
+/* ---- Weerbericht op de ledenpagina (Open-Meteo, gratis voor niet-commerciële sites) ----
+   Toont het weer tijdens de stap, vanaf 7 dagen vooraf. Lukt het laden niet, dan verschijnt er niets.
+   Alleen de ligging van de gemeente gaat naar de weerdienst, nooit de vertrekplaats. */
+const WEER_PLAATSEN = [
+  [/opvelp|bierbeek/i,"Bierbeek",50.82,4.78],[/zelem|halen/i,"Halen",50.95,5.10],[/jodoigne|geldenaken/i,"Geldenaken",50.72,4.87],
+  [/boutersem/i,"Boutersem",50.83,4.83],[/hoegaarden/i,"Hoegaarden",50.78,4.89],[/linter/i,"Linter",50.83,5.05],[/landen/i,"Landen",50.75,5.08],
+  [/glabbeek/i,"Glabbeek",50.87,4.95],[/kortenaken/i,"Kortenaken",50.91,5.06],[/lubbeek/i,"Lubbeek",50.88,4.84],[/tielt-winge/i,"Tielt-Winge",50.92,4.89],
+  [/zoutleeuw/i,"Zoutleeuw",50.83,5.10],[/diest/i,"Diest",50.98,5.05],[/aarschot/i,"Aarschot",50.98,4.83],[/leuven/i,"Leuven",50.88,4.70],
+  [/overijse/i,"Overijse",50.77,4.53],[/tienen/i,"Tienen",50.81,4.94]
+];
+function weerSoort(c){
+  if(c===0) return ["☀️","zonnig"]; if(c<=2) return ["🌤️","licht bewolkt"]; if(c===3) return ["☁️","bewolkt"];
+  if(c===45||c===48) return ["🌫️","mist"]; if(c===56||c===57||c===66||c===67) return ["🧊","ijzel"];
+  if(c<=55) return ["🌦️","motregen"]; if(c<=65) return ["🌧️","regen"]; if(c<=77) return ["🌨️","sneeuw"];
+  if(c<=82) return ["🌧️","buien"]; if(c<=86) return ["🌨️","sneeuwbuien"]; return ["⛈️","onweer"];
+}
+async function toonWeer(el){
+  const nu=vandaag(), cache={};
+  for(const w of el.querySelectorAll("[data-weer]")){
+    const dagen=Math.round((parse(w.dataset.weer)-nu)/864e5);
+    if(dagen<0||dagen>7||/oostenrijk|\breis\b/i.test(w.dataset.weertitel)) continue;
+    const p=WEER_PLAATSEN.find(x=>x[0].test(w.dataset.weerplaats))||[null,"regio Tienen",50.81,4.94];
+    const url="https://api.open-meteo.com/v1/forecast?latitude="+p[2]+"&longitude="+p[3]+"&hourly=temperature_2m,precipitation_probability,weather_code,wind_speed_10m&timezone=Europe%2FBrussels&forecast_days=8";
+    try{
+      cache[url]=cache[url]||fetch(url).then(r=>{ if(!r.ok) throw new Error("weer"); return r.json(); });
+      const h=(await cache[url]).hourly, [s,e]=agendaTijden({datum:w.dataset.weer,uur:w.dataset.weeruur});
+      const eind=e.getHours()+(e.getMinutes()?1:0);
+      const ix=h.time.map((t,i)=>i).filter(i=>{ const u=+h.time[i].slice(11,13); return h.time[i].slice(0,10)===w.dataset.weer&&u>=s.getHours()&&u<=eind&&h.temperature_2m[i]!=null; });
+      if(!ix.length) continue;
+      const max=k=>Math.max(...ix.map(i=>h[k][i]||0)), t=ix.map(i=>Math.round(h.temperature_2m[i])), lo=Math.min(...t), hi=Math.max(...t);
+      const [icoon,naam]=weerSoort(max("weather_code"));
+      w.innerHTML=`<span class="weer-icoon" aria-hidden="true">${icoon}</span><span><b>${lo===hi?lo:lo+" tot "+hi} °C, ${naam}</b><br>Kans op neerslag ${Math.round(max("precipitation_probability"))}% · wind ${Math.round(max("wind_speed_10m"))} km/u<br><small>${esc(p[1])}, tijdens de stap${dagen>3?" · nog voorlopig":""} · <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></small></span>`;
+      w.hidden=false;
+    }catch(err){}
+  }
 }
