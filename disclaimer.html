@@ -71,6 +71,7 @@
 <section id="invullen" class="alt noprint"><div class="wrap" style="max-width:820px">
   <p class="eyebrow">Online bevestigen</p><h2>Vul in en <em>verstuur</em></h2>
   <div class="callout" id="dv-bedankt" hidden style="margin:0"><h3>Bedankt, alles is verstuurd!</h3><p>We hebben je verklaring goed ontvangen. Je hoeft niets meer af te drukken.</p></div>
+  <iframe name="dv-frame" id="dv-frame" title="verzenden" hidden></iframe>
   <form class="lock" id="dvform" style="max-width:640px" action="https://formsubmit.co/5996d3b18eb127902420ef28f4e8d423" method="POST" enctype="multipart/form-data">
     <input type="hidden" name="_subject" id="dv-subject" value="Disclaimer en privacyverklaring">
     <input type="hidden" name="_next" value="https://nordicpowerhageland.be/disclaimer.html?bedankt=1#invullen">
@@ -130,17 +131,16 @@ if(new URLSearchParams(location.search).has("bedankt")){document.getElementById(
     $("subject").value="Disclaimer en privacyverklaring: "+naam;
     const knop=$("knop"); knop.disabled=true; knop.textContent="Bezig met versturen…";
     const wacht=setTimeout(()=>{ $("err").style.color="var(--muted)"; $("err").textContent="Even geduld, dit kan tot een halve minuut duren. Sluit de pagina niet en druk niet opnieuw."; },4000);
-    try{
-      const fd=new FormData(form); fd.delete("_next");
-      const r=await fetch("https://formsubmit.co/ajax/5996d3b18eb127902420ef28f4e8d423",{method:"POST",body:fd,headers:{Accept:"application/json"}});
-      const j=await r.json().catch(()=>({}));
-      if(!r.ok||String(j.success)!=="true") throw 0;
-      clearTimeout(wacht); $("err").textContent=""; form.hidden=true; $("bedankt").hidden=false; document.getElementById("invullen").scrollIntoView();
-    }catch(f){
-      clearTimeout(wacht); $("err").style.color="";
-      knop.disabled=false; knop.textContent="Opnieuw proberen →";
-      $("err").innerHTML='Versturen lukt nu even niet. Je gegevens staan er nog: probeer het straks opnieuw. Lukt het niet? Mail naar <a href="mailto:info@nordicpowerhageland.be">info@nordicpowerhageland.be</a>.';
-    }
+    let klaar=false;
+    const fout=()=>{ if(klaar) return; klaar=true; clearTimeout(wacht); $("err").style.color=""; knop.disabled=false; knop.textContent="Opnieuw proberen →";
+      $("err").innerHTML='Versturen lukt nu even niet. Je gegevens staan er nog: probeer het straks opnieuw. Lukt het niet? Mail naar <a href="mailto:info@nordicpowerhageland.be">info@nordicpowerhageland.be</a>.'; };
+    const ok=ev=>{ if(ev.origin!==location.origin||ev.data!=="npw-verzonden"||klaar) return; klaar=true; clearTimeout(wacht); clearTimeout(limiet); removeEventListener("message",ok);
+      $("err").textContent=""; form.hidden=true; $("bedankt").hidden=false; document.getElementById("invullen").scrollIntoView(); };
+    addEventListener("message",ok);
+    const limiet=setTimeout(fout,60000);
+    form.target="dv-frame"; form.action="https://formsubmit.co/5996d3b18eb127902420ef28f4e8d423";
+    form.querySelector('[name=_next]').value=location.origin+"/verzonden.html";
+    form.submit();
   });
 })();
 </script>
