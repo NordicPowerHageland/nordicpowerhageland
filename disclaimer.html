@@ -129,13 +129,15 @@ if(new URLSearchParams(location.search).has("bedankt")){document.getElementById(
     $("datum").value=new Date().toLocaleString("nl-BE",{dateStyle:"long",timeStyle:"short"});
     $("subject").value="Disclaimer en privacyverklaring: "+naam;
     const knop=$("knop"); knop.disabled=true; knop.textContent="Bezig met versturen…";
+    const wacht=setTimeout(()=>{ $("err").style.color="var(--muted)"; $("err").textContent="Even geduld, dit kan tot een halve minuut duren. Sluit de pagina niet en druk niet opnieuw."; },4000);
     try{
       const fd=new FormData(form); fd.delete("_next");
       const r=await fetch("https://formsubmit.co/ajax/5996d3b18eb127902420ef28f4e8d423",{method:"POST",body:fd,headers:{Accept:"application/json"}});
       const j=await r.json().catch(()=>({}));
       if(!r.ok||String(j.success)!=="true") throw 0;
-      form.hidden=true; $("bedankt").hidden=false; document.getElementById("invullen").scrollIntoView();
+      clearTimeout(wacht); $("err").textContent=""; form.hidden=true; $("bedankt").hidden=false; document.getElementById("invullen").scrollIntoView();
     }catch(f){
+      clearTimeout(wacht); $("err").style.color="";
       knop.disabled=false; knop.textContent="Opnieuw proberen →";
       $("err").innerHTML='Versturen lukt nu even niet. Je gegevens staan er nog: probeer het straks opnieuw. Lukt het niet? Mail naar <a href="mailto:info@nordicpowerhageland.be">info@nordicpowerhageland.be</a>.';
     }

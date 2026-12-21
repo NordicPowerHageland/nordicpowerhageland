@@ -76,10 +76,10 @@
 </div></section>
 <script>if(new URLSearchParams(location.search).has("bedankt")){document.getElementById("lidform").hidden=true;document.getElementById("lw-bedankt").hidden=false;}</script>
 <script>(()=>{const f=document.getElementById("lidform"),k=f.querySelector("button[type=submit]"),t=k.textContent,e=document.createElement("div");e.className="err";e.setAttribute("role","alert");k.before(e);
-f.addEventListener("submit",async v=>{v.preventDefault();e.textContent="";k.disabled=true;k.textContent="Bezig met versturen…";
+f.addEventListener("submit",async v=>{v.preventDefault();e.textContent="";k.disabled=true;k.textContent="Bezig met versturen…";const w=setTimeout(()=>{e.style.color="var(--muted)";e.textContent="Even geduld, dit kan tot een halve minuut duren. Sluit de pagina niet en druk niet opnieuw.";},4000);
 try{const d=new FormData(f);d.delete("_next");const r=await fetch("https://formsubmit.co/ajax/5996d3b18eb127902420ef28f4e8d423",{method:"POST",body:d,headers:{Accept:"application/json"}});const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)!=="true")throw 0;
-f.hidden=true;document.getElementById("lw-bedankt").hidden=false;document.getElementById("aanvraag").scrollIntoView();}
-catch(x){k.disabled=false;k.textContent=t;e.innerHTML='Versturen lukt nu even niet. Je gegevens staan er nog: probeer het straks opnieuw, of mail naar <a href="mailto:info@nordicpowerhageland.be">info@nordicpowerhageland.be</a>.';}});})();</script>
+clearTimeout(w);e.textContent="";f.hidden=true;document.getElementById("lw-bedankt").hidden=false;document.getElementById("aanvraag").scrollIntoView();}
+catch(x){clearTimeout(w);e.style.color="";k.disabled=false;k.textContent=t;e.innerHTML='Versturen lukt nu even niet. Je gegevens staan er nog: probeer het straks opnieuw, of mail naar <a href="mailto:info@nordicpowerhageland.be">info@nordicpowerhageland.be</a>.';}});})();</script>
 
 </main>
 <footer class="site-footer"><div class="wrap">
