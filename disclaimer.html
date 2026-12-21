@@ -71,7 +71,6 @@
 <section id="invullen" class="alt noprint"><div class="wrap" style="max-width:820px">
   <p class="eyebrow">Online bevestigen</p><h2>Vul in en <em>verstuur</em></h2>
   <div class="callout" id="dv-bedankt" hidden style="margin:0"><h3>Bedankt, alles is verstuurd!</h3><p>We hebben je verklaring goed ontvangen. Je hoeft niets meer af te drukken.</p></div>
-  <iframe name="dv-frame" id="dv-frame" title="verzenden" hidden></iframe>
   <form class="lock" id="dvform" style="max-width:640px" action="https://formsubmit.co/5996d3b18eb127902420ef28f4e8d423" method="POST" enctype="multipart/form-data">
     <input type="hidden" name="_subject" id="dv-subject" value="Disclaimer en privacyverklaring">
     <input type="hidden" name="_next" value="https://nordicpowerhageland.be/disclaimer.html?bedankt=1#invullen">
@@ -116,6 +115,7 @@ if(new URLSearchParams(location.search).has("bedankt")){document.getElementById(
   function wissel(aan){ typen=aan; $("tekenen").hidden=aan; $("typen").hidden=!aan; $("getypt").required=aan; $("err").textContent=""; if(aan) $("getypt").focus(); }
   $("wissel").onclick=()=>wissel(true); $("terug").onclick=()=>wissel(false);
   maak(); addEventListener("resize",maak);
+  addEventListener("pageshow",()=>{ const k=$("knop"); k.disabled=false; k.textContent="Verstuur →"; $("err").textContent=""; });
   form.addEventListener("submit",async e=>{
     e.preventDefault(); $("err").textContent="";
     const naam=($("voornaam").value+" "+$("naam").value).trim();
@@ -130,16 +130,9 @@ if(new URLSearchParams(location.search).has("bedankt")){document.getElementById(
     $("datum").value=new Date().toLocaleString("nl-BE",{dateStyle:"long",timeStyle:"short"});
     $("subject").value="Disclaimer en privacyverklaring: "+naam;
     const knop=$("knop"); knop.disabled=true; knop.textContent="Bezig met versturen…";
-    const wacht=setTimeout(()=>{ $("err").style.color="var(--muted)"; $("err").textContent="Even geduld, dit kan tot een halve minuut duren. Sluit de pagina niet en druk niet opnieuw."; },4000);
-    let klaar=false;
-    const fout=()=>{ if(klaar) return; klaar=true; clearTimeout(wacht); $("err").style.color=""; knop.disabled=false; knop.textContent="Opnieuw proberen →";
-      $("err").innerHTML='Versturen lukt nu even niet. Je gegevens staan er nog: probeer het straks opnieuw. Lukt het niet? Mail naar <a href="mailto:info@nordicpowerhageland.be">info@nordicpowerhageland.be</a>.'; };
-    const ok=ev=>{ if(ev.origin!==location.origin||ev.data!=="npw-verzonden"||klaar) return; klaar=true; clearTimeout(wacht); clearTimeout(limiet); removeEventListener("message",ok);
-      $("err").textContent=""; form.hidden=true; $("bedankt").hidden=false; document.getElementById("invullen").scrollIntoView(); };
-    addEventListener("message",ok);
-    const limiet=setTimeout(fout,60000);
-    form.target="dv-frame"; form.action="https://formsubmit.co/5996d3b18eb127902420ef28f4e8d423";
-    form.querySelector('[name=_next]').value=location.origin+"/verzonden.html";
+    const wacht=setTimeout(()=>{ $("err").style.color="var(--muted)"; $("err").textContent="Even geduld, je verklaring wordt verstuurd. Druk niet opnieuw."; },4000);
+    form.removeAttribute("target");
+    form.querySelector('[name=_next]').value="https://nordicpowerhageland.be/disclaimer.html?bedankt=1#invullen";
     form.submit();
   });
 })();
